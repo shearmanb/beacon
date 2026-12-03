@@ -89,6 +89,8 @@ Env (production runs `@beacon/server`, see `DEPLOY.md`):
 | `BEACON_FORCE_SEED=1`, `BEACON_SEED_ONLY=1`, `BEACON_DATA_DIR` | seed-guard override / seed then exit / legacy JSON location |
 | `BEACON_NO_WEB=1`, `BEACON_NO_WORKER=1` | run one half of the process only |
 | `BEACON_DRY_RUN=1` | compute + log, send/persist nothing |
+| `RAILWAY_API_TOKEN` | optional; arms the self-redeploy after 30 min of unreachable stores (at most once a day). Setup in `DEPLOY.md` |
+| `BEACON_CONTROL_URL` | optional; overrides the control URL the worker probes to name the cause of a systemic failure |
 
 ### Ops API (headless prod inspection)
 
@@ -107,6 +109,10 @@ Moved here from `CLAUDE.md` on 2026-11-23 so every session doesn't load it;
 `CLAUDE.md` keeps a one-line map of the same subsystems plus the standing rules.
 Read the bullet for a subsystem before changing it, and its `CHANGELOG.md` entry
 for the why.
+
+**The numbers below are a summary; the code is the truth.** Before relying on a
+threshold or interval, confirm it against the constant in the file the bullet names,
+and fix the bullet if the two disagree.
 
 - **Build/deploy** (`railway.json`): build `pnpm install --frozen-lockfile && pnpm typecheck && pnpm --filter @beacon/web build`; start `pnpm --filter @beacon/server start`. Auto-deploys on push to `main` for changes under `apps/**`, `packages/**`, `package.json`, `pnpm-lock.yaml`, `railway.json` (Railway `watchPatterns`, set in `railway.json` — these MUST track the v2 layout, not v1 paths).
 - **Datastore**: SQLite (libSQL) at `file:/data/beacon.db` on a mounted Railway **Volume** — *not* GitHub. Selected by `BEACON_DB_URL`. On a genuinely-empty datastore, `apps/server/src/serve.ts` seeds once from the root legacy JSON; on an empty-but-previously-initialized datastore (volume loss) it **refuses to re-seed stale baselines** and restores the newest snapshot / pages instead (1b).

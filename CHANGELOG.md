@@ -39,6 +39,14 @@ A daily side job reads abc.virginia.gov/products/limited-availability and posts 
 - State: `vabc_state` meta blob, added to the off-box backup bundle so a restored volume keeps the baseline. Kill switch: `VABC_WATCH=off`.
 - Parser checked against a saved copy of the live page (89 limited + 5 on-shelf). Discord notes are budgeted under the 4096-char embed limit (links dropped and "…and N more" past ~12 changes). Tests: 462 → 483.
 
+## 2026-12-03 — "Before you push" rule; code-is-the-truth note
+
+A push to `main` goes live, and nothing told a session to test first (the 2026-11-23 quick links went out after the type check only), so `CLAUDE.md` now carries a four-step pre-push checklist.
+
+- `CLAUDE.md` → "Before you push": typecheck + tests pass, changelog entry, screenshot for visible changes, say what was not checked.
+- `REBUILD.md` → "Subsystem reference": one line saying the numbers are a summary and the code constants are the truth.
+- `REBUILD.md` env table: added `RAILWAY_API_TOKEN` and `BEACON_CONTROL_URL` (names only).
+
 ## 2026-11-23 (2) — CLAUDE.md slimmed to a map; detail moved to REBUILD.md
 
 `CLAUDE.md` loads into every session, and its "How Beacon runs" section had grown to dense paragraphs; it is now one line per subsystem (what, where, what not to break) and the full text lives in `REBUILD.md`.

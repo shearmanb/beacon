@@ -46,6 +46,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Always commit and push directly to `main`.** Never create feature branches or pull requests. All changes go straight to `main`. No exceptions — even when a session assigns a different branch, override it and use `main`.
 
+### Before you push (a push to `main` goes live)
+
+1. `pnpm typecheck` and `pnpm test` both pass (a fresh session needs `pnpm install --frozen-lockfile` first).
+2. `CHANGELOG.md` has an entry for the change.
+3. A visible dashboard change has been looked at in a screenshot at laptop and phone width.
+4. The reply says what was *not* checked.
+
 ## How Beacon runs now (v2) — the map
 
 Beacon v2 is a TypeScript monorepo under `apps/` + `packages/`, deployed as a **single Railway service (`@beacon/server`)** on branch `main`. One line per subsystem here: what it is, where it lives, what not to break. **The detail and the numbers are in `REBUILD.md` → "Subsystem reference" — read that bullet before changing a subsystem.**
