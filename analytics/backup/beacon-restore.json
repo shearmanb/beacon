@@ -1,6 +1,6 @@
 {
  "version": 1,
- "at": "2026-12-03T20:38:21.453Z",
+ "at": "2026-12-04T20:38:49.857Z",
  "sites": [
   {
    "id": "fountain_inn_dc",
@@ -651,11 +651,11 @@
  "meta": {
   "unicorn_config": "{\"enabled\":true,\"baseUrl\":\"https://www.unicornauctions.com\",\"maxExpectedLots\":25000,\"listingPath\":\"/auctions?page={page}\",\"format\":\"graphql\",\"lotUrlTemplate\":\"/auction/{auctionUuid}/lot/{id}\",\"graphql\":{\"endpoint\":\"https://graphql.beta.unicornauctions.com/graphql\",\"operationName\":\"SearchLots\",\"query\":\"query SearchLots($input: SearchLotInput!) {\\n  searchLots(input: $input) {\\n    count\\n    next\\n    results {\\n      uuid\\n      auctionUuid\\n      number\\n      title\\n      description\\n      state\\n      endDatetime\\n      currentBid { amount currency }\\n      photos { photo1 }\\n    }\\n  }\\n}\",\"variables\":{\"input\":{\"state\":\"LIVE\",\"limit\":\"{limit}\",\"offset\":\"{page}\"}},\"pageSize\":500},\"maxPages\":80,\"pageDelayMs\":400,\"terms\":[{\"term\":\"Reveries\",\"inName\":true,\"inDesc\":true},{\"term\":\"dant\",\"inName\":true,\"inDesc\":true},{\"term\":\"t8k3\",\"inName\":true,\"inDesc\":true},{\"term\":\"Country ham\",\"inName\":true,\"inDesc\":true},{\"term\":\"baker's\",\"inName\":true,\"inDesc\":true},{\"term\":\"center cut\",\"inName\":true,\"inDesc\":true},{\"term\":\"National Distillers\",\"inName\":true,\"inDesc\":true},{\"term\":\"Virgin Bourbon\",\"inName\":true,\"inDesc\":true},{\"term\":\"Old Heaven Hill\",\"inName\":true,\"inDesc\":true},{\"term\":\"Quail Creek\",\"inName\":true,\"inDesc\":true},{\"term\":\"Austin Nichols\",\"inName\":true,\"inDesc\":true},{\"term\":\"Pirate Bottle\",\"inName\":true,\"inDesc\":true},{\"term\":\"Bookers\",\"inName\":true,\"inDesc\":true}],\"bottles\":[{\"id\":\"a1\",\"rank\":\"A1\",\"name\":\"Early Baker's 7 Year, 107 proof — original small-batch bottle, preferably B-85/B-90-era\",\"why\":\"Probably the purest match: old-school Beam nuttiness, caramel, dense body, char and enough proof. Much less trophy inflation than Booker's. An older B-85-001 recently hammered for £95 overseas.\",\"targetLowDollars\":175,\"targetHighDollars\":325,\"maxHammerDollars\":225,\"notes\":\"Best actual buy (B1).\",\"links\":[]},{\"id\":\"a2\",\"rank\":\"A2\",\"name\":\"Booker's 2015-03 \\\"Center Cut\\\"\",\"why\":\"Modern dusty rather than truly antique, but almost engineered for you: official notes specify deep vanilla, nuts, oak, caramel, smoke and a long sweet finish.\",\"targetLowDollars\":350,\"targetHighDollars\":475,\"maxHammerDollars\":340,\"notes\":\"\",\"links\":[]},{\"id\":\"a3\",\"rank\":\"A3\",\"name\":\"Old Grand-Dad 86 proof, National Distillers, 750 ml — approximately 1978–1987\",\"why\":\"Your affordable doorway into the ND OGD profile: butterscotch, rich corn sweetness, old oak and some vintage funk. Lower proof is the compromise. Look for the 86259 UPC prefix rather than Beam's 80686.\",\"targetLowDollars\":325,\"targetHighDollars\":475,\"maxHammerDollars\":350,\"notes\":\"Best true dusty experience (B2). Verify UPC prefix 86259, not 80686.\",\"links\":[]},{\"id\":\"a4\",\"rank\":\"A4\",\"name\":\"Virgin Bourbon 7 Year, 101 proof — 1990s bottle\",\"why\":\"A sleeper pre-fire Heaven Hill target: proper age, proper proof, classic bourbon sweetness and substantially less collector tax than famous HH labels. The 7/101 was a Heaven Hill regional release before losing its age statement.\",\"targetLowDollars\":125,\"targetHighDollars\":275,\"maxHammerDollars\":175,\"notes\":\"Best actual buy (B1).\",\"links\":[]},{\"id\":\"a5\",\"rank\":\"A5\",\"name\":\"Old Heaven Hill 6 Year Bottled-in-Bond — bottle dated 1990s through roughly 2002\",\"why\":\"Pre-fire HH distillate, 100 proof, caramelized sweetness, tobacco, char and old-rickhouse character. More aligned than Old Fitzgerald because it should have more structure and less soft wheater sweetness.\",\"targetLowDollars\":250,\"targetHighDollars\":425,\"maxHammerDollars\":300,\"notes\":\"Best true dusty experience (B2).\",\"links\":[]},{\"id\":\"a6\",\"rank\":\"A6\",\"name\":\"Quail Creek 8 Year \\\"101\\\" Japanese Export — 1990s Heaven Hill\",\"why\":\"An obscure pre-fire HH export with the exact 8-year/101-proof architecture you want. One recently hammered at $405, so you need a slightly soft auction to keep it below $500 all-in.\",\"targetLowDollars\":400,\"targetHighDollars\":475,\"maxHammerDollars\":350,\"notes\":\"Stretch target (B3) — only below a $350 hammer.\",\"links\":[]},{\"id\":\"a7\",\"rank\":\"A7\",\"name\":\"Old Taylor 6 Year, 86 proof — 1982–1985 National Distillers\",\"why\":\"Sweeter and rounder than its proof suggests, with old caramel, vanilla, corn and dusty oak. It lacks your desired viscosity, but the underlying ND character makes it worth targeting. Auction estimates have been around $250–$350 hammer.\",\"targetLowDollars\":275,\"targetHighDollars\":425,\"maxHammerDollars\":300,\"notes\":\"\",\"links\":[]},{\"id\":\"a8\",\"rank\":\"A8\",\"name\":\"Wild Turkey 8 Year 101 — Austin Nichols, approximately 1990–1997\",\"why\":\"Dense old Turkey, tobacco, leather, dark caramel and rickhouse funk. Ranked lower because vintage Turkey can carry more dried fruit and spice than you prefer. A recent example hammered at $440.\",\"targetLowDollars\":425,\"targetHighDollars\":475,\"maxHammerDollars\":350,\"notes\":\"Stretch target (B3) — only below a $350 hammer.\",\"links\":[]},{\"id\":\"a9\",\"rank\":\"A9\",\"name\":\"J.W. Dant Bottled-in-Bond — 1990s, 750 ml or 1 L\",\"why\":\"Pre-fire Heaven Hill at 100 proof without the Elijah Craig premium. Corny, caramel-forward, straightforward and potentially funky.\",\"targetLowDollars\":200,\"targetHighDollars\":375,\"maxHammerDollars\":250,\"notes\":\"Do NOT confuse with modern Dant, which is merely decent bottom-shelf bourbon.\",\"links\":[]},{\"id\":\"a10\",\"rank\":\"A10\",\"name\":\"Elijah Craig 12 Year \\\"Pirate Bottle\\\" — preferably early-2000s bottling\",\"why\":\"Excellent value access to older Heaven Hill: substantial age, dark caramel, tobacco and mature oak. Only 94 proof, and barrel variation can drift fruity or overly woody, so this is more bottle-dependent. Comparable EC12 bottles have recently sold around $125–$205 hammer.\",\"targetLowDollars\":150,\"targetHighDollars\":275,\"maxHammerDollars\":190,\"notes\":\"Best actual buy (B1).\",\"links\":[]},{\"id\":\"b_1785983897650\",\"rank\":\"A1\",\"name\":\"OGD 114 Pre Beam\",\"why\":\"\",\"targetLowDollars\":null,\"targetHighDollars\":null,\"maxHammerDollars\":null,\"notes\":\"\",\"links\":[]},{\"id\":\"b_1786322968734\",\"rank\":\"a1\",\"name\":\"National Distillers\",\"why\":\"\",\"targetLowDollars\":null,\"targetHighDollars\":null,\"maxHammerDollars\":null,\"notes\":\"\",\"links\":[]}],\"fees\":{\"buyerPremiumPct\":15,\"salesTaxPct\":10.25,\"shippingDollars\":25},\"notes\":\"B1 — Best actual buys: Baker's, Virgin 7/101 and early Elijah Craig 12.\\nB2 — Best true dusty experience: OGD 86 National Distillers or Old Heaven Hill BIB.\\nB3 — Best stretch targets: Quail Creek 8/101 and Wild Turkey 8/101 — but only below a $350 hammer.\\nB4 — Verify the liquid: exact bottle year, UPC/DSP, proof, size and export label matter more than the brand name.\\nB5 — Condition: require a solid fill, clear whiskey, intact closure and no evidence of seepage. A low-fill $300 dusty is not a bargain.\\nB6 — Skip: ordinary dusty decanters, soft Old Fitzgerald/Weller, low-proof Stitzel-Weller trophies, and anything priced primarily for the label.\",\"ignoredLots\":[{\"id\":\"fc277d76-eecd-4240-8f0f-3042c17b767e\",\"title\":\"Baker's 7 Year High Rye Single Barrel Bourbon\",\"at\":\"2026-08-06T01:36:01.040Z\"},{\"id\":\"2e2538ee-1b5d-49ab-b7a4-d7023e0cc742\",\"title\":\"Bardstown Bourbon Company 'Collaborative Series: West Virginia Great Barrel Company' Rye\",\"at\":\"2026-08-06T02:39:10.895Z\"},{\"id\":\"bb8fecd3-0e75-421d-9650-4523d2d38da9\",\"title\":\"2020 Domaine des Comtes Lafon Volnay Champans (2 Bottles)\",\"at\":\"2026-08-20T03:03:22.617Z\"},{\"id\":\"b94a6a5c-5223-476c-9150-fb954e11c248\",\"title\":\"NV Veuve Clicquot 'Yellow Label' Brut\",\"at\":\"2026-08-20T03:03:23.278Z\"},{\"id\":\"0eadcf9b-b1b9-47fe-9229-93e2919ec1d8\",\"title\":\"2013 Ployez Jacquemart Extra Brut Blanc de Blancs (4 Bottles)\",\"at\":\"2026-08-20T03:03:23.795Z\"},{\"id\":\"5ee5cef6-da13-4be4-93e8-2d5712b85b89\",\"title\":\"2020 Pierre Paillard Vieilles Vignes Meunier Taissy Premier Cru Extra Brut (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:23.974Z\"},{\"id\":\"746e0de7-de57-4408-8378-fa597039f6d2\",\"title\":\"2020 Pierre Paillard Vieilles Vignes Ambonnay Grand Cru Extra Brut (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:24.277Z\"},{\"id\":\"bc34d199-019e-42d6-86da-0cb66808444f\",\"title\":\"2020 Pierre Paillard Vieille Vignes Bouzy Grand Cru Les Mottelettes Extra Brut (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:24.439Z\"},{\"id\":\"e9424707-aa1f-45c4-b23a-bdc4853a6a6b\",\"title\":\"NV Moet & Chandon Nectar Imperial Rose Limited Edition by Virgil Abloh\",\"at\":\"2026-08-20T03:03:24.719Z\"},{\"id\":\"02571ad5-7027-4c4a-a972-d7f34cac75cd\",\"title\":\"2016 Louis Roederer Vintage Brut (6 Bottles)\",\"at\":\"2026-08-20T03:03:24.843Z\"},{\"id\":\"64997fa8-ceca-4189-afd8-4a66f31ccf63\",\"title\":\"2017 Louis Roederer Brut Rose (6 Bottles)\",\"at\":\"2026-08-20T03:03:25.025Z\"},{\"id\":\"19b2eb9c-8a3e-488d-b90f-8176d74ef593\",\"title\":\"2019 Louis Roederer Blanc de Blancs (6 Bottles)\",\"at\":\"2026-08-20T03:03:25.195Z\"},{\"id\":\"bf511d57-36c3-42d9-94a9-925d76b80fba\",\"title\":\"NV Leo de Verzay Reign Brut\",\"at\":\"2026-08-20T03:03:25.508Z\"},{\"id\":\"e7d095d3-262c-40e5-b618-38adb5e29040\",\"title\":\"NV Laurent-Perrier La Cuvee Brut with Champagne Flutes\",\"at\":\"2026-08-20T03:03:25.804Z\"},{\"id\":\"c9641d13-ba3c-4c09-9065-b9bac4663c23\",\"title\":\"2018 Champagne Guiborat De Caures a Mont-Aigu Extra Brut Blanc de Blanc (2 Bottles)\",\"at\":\"2026-08-20T03:03:25.970Z\"},{\"id\":\"c1b15188-5eed-4dda-9cc1-ecd4dcacd6a6\",\"title\":\"2020 Champagne Caze-Thibaut Cramant Extra Brut Grand Cru (2 Bottles)\",\"at\":\"2026-08-20T03:03:26.139Z\"},{\"id\":\"f0ff947c-6254-4093-82c5-e9007ad7eaf8\",\"title\":\"2018 Domaine Denis Bachelet Gevrey-Chambertin Les Evocelles VV (3 Bottles)\",\"at\":\"2026-08-20T03:03:26.292Z\"},{\"id\":\"ebd9a0e7-159c-487d-85bc-b93a58c78a9b\",\"title\":\"2019 Domaine Denis Bachelet Gevrey-Chambertin VV (12 Bottles OC)\",\"at\":\"2026-08-20T03:03:26.468Z\"},{\"id\":\"2248bad0-d9c4-472a-8215-dfa6935c773d\",\"title\":\"2019 Egly-Ouriet Les Vignes de Bisseuil (4 Bottles)\",\"at\":\"2026-08-20T03:03:26.643Z\"},{\"id\":\"1e59831f-c179-45a2-a2f7-b2b8b42c64f8\",\"title\":\"2019 Egly-Ouriet Brut Tradition (4 Bottles)\",\"at\":\"2026-08-20T03:03:26.801Z\"},{\"id\":\"f778b4f7-aa9a-487c-894a-5e15bb766bce\",\"title\":\"2014 Larmandier-Bernier Vieilles Vignes du Levant Grand Cru Extra Brut (12 Bottles OC)\",\"at\":\"2026-08-20T03:03:26.978Z\"},{\"id\":\"22ee3c1b-3283-4eb9-bf12-fc46d2109208\",\"title\":\"2016 Larmandier-Bernier Chemins d' Avize Grand Cru Extra Brut (12 Bottles OC)\",\"at\":\"2026-08-20T03:03:27.271Z\"},{\"id\":\"64f4521a-e852-4e9e-a900-5c33138ad313\",\"title\":\"NV Armand De Brignac Ace of Spades 'Limited Green Edition Masters'\",\"at\":\"2026-08-20T03:03:27.434Z\"},{\"id\":\"20d0da4d-0a94-4eb9-9faf-1a90c279670b\",\"title\":\"2016 Pierre Peters 'Les Chetillons' Cuvee Speciale Blanc de Blancs (2 Bottles)\",\"at\":\"2026-08-20T03:03:27.625Z\"},{\"id\":\"43bd5a23-f247-4c1a-a95a-edbc9ea5bcb1\",\"title\":\"1998 Veuve Clicquot Ponsardin Vintage Brut (3 Bottles)\",\"at\":\"2026-08-20T03:03:27.823Z\"},{\"id\":\"ad7b8656-f8db-47f9-97d9-9d183616f74d\",\"title\":\"1985 Veuve Clicquot 'La Grande Dame' Brut\",\"at\":\"2026-08-20T03:03:27.989Z\"},{\"id\":\"107938bc-d9d5-4fe3-96fc-d6c3d258d65e\",\"title\":\"2010 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:28.168Z\"},{\"id\":\"775454ec-9cd5-4c25-ba55-7ec20caa0348\",\"title\":\"2009 Dom Perignon Brut Vintage (3 Bottles)\",\"at\":\"2026-08-20T03:03:28.324Z\"},{\"id\":\"6b1c0be5-5396-4088-b23d-25922a73318e\",\"title\":\"2008 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:28.502Z\"},{\"id\":\"788cd7fd-a943-4357-8009-6089d0c048d8\",\"title\":\"2006 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:28.753Z\"},{\"id\":\"f2f10c7a-d48a-4cea-beb6-3ec353af9150\",\"title\":\"2005 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:28.911Z\"},{\"id\":\"e3fd8265-de87-4dda-8cad-9a7246e4e8cd\",\"title\":\"2004 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:29.065Z\"},{\"id\":\"08a7b571-b788-4224-9e92-f1472bc3d520\",\"title\":\"2003 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:29.339Z\"},{\"id\":\"f1875194-e215-40dc-b511-9255914b467c\",\"title\":\"2003 Dom Perignon Brut Vintage (2 Bottles)\",\"at\":\"2026-08-20T03:03:29.498Z\"},{\"id\":\"5a9ae7d4-c0e5-4c26-8989-3bd0cda87a03\",\"title\":\"2000 Dom Perignon Brut Vintage\",\"at\":\"2026-08-20T03:03:29.704Z\"},{\"id\":\"be8f884a-65c7-401b-9012-e09572bf085f\",\"title\":\"2010 Dom Perignon Takashi Murakami Edition Rose\",\"at\":\"2026-08-20T03:03:29.871Z\"},{\"id\":\"2ad2af61-cf41-45d4-a5a8-60fc7062e598\",\"title\":\"2013 Louis Roederer Cristal\",\"at\":\"2026-08-20T03:03:30.042Z\"},{\"id\":\"28d45372-3b33-46ea-9983-ae734f8debc6\",\"title\":\"NV Taittinger 'La Francaise' Brut (6L)\",\"at\":\"2026-08-20T03:03:30.201Z\"},{\"id\":\"9409fb84-3de6-4dcb-a97a-be2ee0bf3a6d\",\"title\":\"1985 Charles Heidsieck 'Champagne Charlie' Brut (2 Bottles)\",\"at\":\"2026-08-20T03:03:30.357Z\"},{\"id\":\"f8a16a90-dfab-44a3-8462-d3d3394c642d\",\"title\":\"NV Billecart Salmon Brut Le Sous Bois (1.5L 3 Magnums OC)\",\"at\":\"2026-08-20T03:03:30.527Z\"},{\"id\":\"5a0a1e67-7155-4f23-9b2e-232ec7e7f75e\",\"title\":\"NV Billecart Salmon Brut Le Sous Bois (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:30.708Z\"},{\"id\":\"5632870e-5a25-4e51-aced-c0c17478fe0e\",\"title\":\"NV Billecart Salmon Brut Le Rose (1.5L 3 Magnums OC)\",\"at\":\"2026-08-20T03:03:30.889Z\"},{\"id\":\"20e8425a-dfbb-469e-bc29-aafe3361a297\",\"title\":\"NV Billecart Salmon Brut Le Rose (12 Bottles OC)\",\"at\":\"2026-08-20T03:03:31.472Z\"},{\"id\":\"546e7bd4-05ca-4c12-b2fc-2501b0c6e9a5\",\"title\":\"2012 Billecart Salmon Cuvee Nicolas Francois (3L OWC)\",\"at\":\"2026-08-20T03:03:31.639Z\"},{\"id\":\"21aa1f13-f671-4053-8efc-4a1002e5fde6\",\"title\":\"2012 Billecart Salmon Cuvee Nicolas Francois (1.5L)\",\"at\":\"2026-08-20T03:03:31.789Z\"},{\"id\":\"3e2d6f54-f7ca-4a02-b200-df98e65db1c3\",\"title\":\"2012 Billecart Salmon Cuvee Nicolas Francois (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:31.948Z\"},{\"id\":\"b646026c-e04a-4e7d-94ed-20e5d99190d9\",\"title\":\"2013 Billecart Salmon Cuvee Louis Blanc de Blanc (3L OWC)\",\"at\":\"2026-08-20T03:03:32.107Z\"},{\"id\":\"9ad342fb-45bc-4b39-b81c-e448b874504e\",\"title\":\"2013 Billecart Salmon Cuvee Louis Blanc de Blanc (1.5L 3 Magnums OC)\",\"at\":\"2026-08-20T03:03:32.270Z\"},{\"id\":\"ffa58941-3675-41dc-8d7b-7d880c972ac3\",\"title\":\"2013 Billecart Salmon Cuvee Louis Blanc de Blanc (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:32.445Z\"},{\"id\":\"ee410794-704a-4ad8-8dd8-23a5d59c3c18\",\"title\":\"2009 Billecart Salmon Cuvee Louis Blanc de Blanc (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:33.244Z\"},{\"id\":\"6deb73fd-1218-49c7-ad96-04fe2e596c73\",\"title\":\"2012 Billecart Salmon Cuvee Elisabeth Rose (6 Bottles OC)\",\"at\":\"2026-08-20T03:03:34.573Z\"},{\"id\":\"b79775ae-cceb-42b3-8e45-8005a98a48d6\",\"title\":\"2009 Billecart-Salmon 'Le Clos Saint Hilaire' Blanc de Noirs Brut (3 Bottles OC)\",\"at\":\"2026-08-20T03:03:40.829Z\"},{\"id\":\"5d79b979-fea0-431b-9250-591764b87d5e\",\"title\":\"NV Gosset Brut Excellence (15L OWC)\",\"at\":\"2026-08-20T03:03:44.310Z\"},{\"id\":\"c898cef5-d7e2-45de-9df0-183b9c68e2f3\",\"title\":\"1996 Krug Vintage Brut\",\"at\":\"2026-08-20T03:03:45.282Z\"},{\"id\":\"ba9e4a27-fb85-4c44-aa84-32aa1358d768\",\"title\":\"1988 Krug Vintage Brut (2 Bottles)\",\"at\":\"2026-08-20T03:03:46.984Z\"},{\"id\":\"dbc631a1-6f97-47ef-bda2-2217f7a5ccc9\",\"title\":\"1988 Krug 'Clos du Mesnil' Brut Blanc de Blancs (3 Bottles)\",\"at\":\"2026-08-20T03:03:47.178Z\"},{\"id\":\"77bfe64e-2126-4cc1-ad71-5b917ca35525\",\"title\":\"1990 Chateau Lafite Rothschild (2 Bottles)\",\"at\":\"2026-08-20T03:03:47.362Z\"},{\"id\":\"f7554b27-8f5c-4761-826b-227642fedc48\",\"title\":\"2018 Domaine Armand Rousseau Charmes-Chambertin Grand Cru\",\"at\":\"2026-08-20T03:03:48.256Z\"},{\"id\":\"b04d7bd9-ba4c-45f5-9ea9-08e99cefd3f1\",\"title\":\"2022 Domaine Armand Rousseau Chambertin-Clos de Beze (2 Bottles)\",\"at\":\"2026-08-20T03:03:50.506Z\"}]}",
   "auto_imminent": "{\"enabled\":true,\"groups\":[{\"id\":\"reveries\",\"label\":\"Reveries · SharedPour · Bourbon Concierge\",\"triggers\":[\"reveries_site_status\",\"reveries_official\",\"sharedpour_channel\",\"sharedpour_t8ke_all\",\"bourbon_concierge\",\"t8ke_releases\"],\"targets\":[\"reveries_official\",\"sharedpour_channel\",\"sharedpour_t8ke_all\",\"bourbon_concierge\",\"t8ke_releases\"],\"on\":[\"new_product\",\"restock\",\"site_changed\"],\"minutes\":20,\"maxPerDay\":4}]}",
-  "vabc_state": "{\"lastAttemptAt\":\"2026-12-03T19:09:43.799Z\",\"nextDueAt\":\"2026-12-03T22:25:10.747Z\",\"lastSuccessAt\":null,\"lastError\":\"Blocked by vABC's Cloudflare bot check (HTTP 403) — this server's requests are being challenged.\",\"consecutiveFailures\":73,\"errorAlerted\":true,\"forceCheckRequested\":false,\"items\":[],\"updatedLabel\":null,\"changes\":[],\"pendingFingerprint\":null}"
+  "vabc_state": "{\"lastAttemptAt\":\"2026-12-04T20:17:48.636Z\",\"nextDueAt\":\"2026-12-04T23:40:40.427Z\",\"lastSuccessAt\":null,\"lastError\":\"Blocked by vABC's Cloudflare bot check (HTTP 403) — this server's requests are being challenged.\",\"consecutiveFailures\":81,\"errorAlerted\":true,\"forceCheckRequested\":false,\"items\":[],\"updatedLabel\":null,\"changes\":[],\"pendingFingerprint\":null}"
  },
  "states": {
   "fountain_inn_dc": {
-   "lastChecked": "2026-12-03T20:35:00.171Z",
+   "lastChecked": "2026-12-04T20:33:18.430Z",
    "productCount": 1,
    "products": {
     "the-reveries-8-year-single-barrel-the-fountain-inn": {
@@ -670,20 +670,20 @@
      "url": "https://shop.fountaininndc.com/products/the-reveries-8-year-single-barrel-the-fountain-inn",
      "cartUrl": "https://shop.fountaininndc.com/cart/44698007208022:1",
      "listedAt": "2026-05-14T16:37:22-04:00",
-     "updatedAt": "2026-12-03T15:35:00-05:00"
+     "updatedAt": "2026-12-04T15:24:24-05:00"
     }
    },
    "pageCount": 1,
    "httpValidators": {
-    "etag": "\"sfr:computation:v2:2d397b1878e2f34d946d05973256708258d6c3ccf0b3a600515cf05409a9ec0c\"",
+    "etag": "\"sfr:computation:v2:acbe4be1650548662c67499173c4d756eb026f66e04b06c628f080ebf83648e9\"",
     "lastModified": null
    },
    "fetchVia": null,
    "fetchViaReason": null,
-   "lastFullFetchAt": "2026-12-03T20:35:00.171Z",
+   "lastFullFetchAt": "2026-12-04T20:24:25.083Z",
    "preferFallback": false,
    "fallbackStreak": 0,
-   "lastRestProbeAt": "2026-12-03T20:35:00.171Z",
+   "lastRestProbeAt": "2026-12-04T20:24:25.083Z",
    "countBaseline": 21,
    "driftStreak": 0,
    "driftAlertSent": false,
@@ -693,12 +693,12 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:35:00.171Z",
+   "lastSuccessAt": "2026-12-04T20:33:18.430Z",
    "lastSelfHealedPingAt": "2026-08-02T22:17:44.935Z",
    "lastAlertAt": "2026-07-01T21:41:53.146Z"
   },
   "bourbon_concierge": {
-   "lastChecked": "2026-12-03T20:36:06.764Z",
+   "lastChecked": "2026-12-04T20:34:25.691Z",
    "productCount": 8,
    "products": {
     "the-reveries-the-deep-kentucky-straight-bourbon-finished-in-french-oak-casks-tide-2-115-90-proof": {
@@ -815,27 +815,27 @@
     }
    },
    "countBaseline": 8,
-   "emptyStreak": 2193,
+   "emptyStreak": 2409,
    "emptyAlertSent": true,
    "emptyAlertCount": 4,
    "emptyAlertAt": "2026-11-30T12:49:41.903Z",
    "fetchVia": null,
    "fetchViaReason": null,
-   "lastFullFetchAt": "2026-12-03T20:36:06.764Z",
+   "lastFullFetchAt": "2026-12-04T20:34:25.691Z",
    "preferFallback": false,
    "fallbackStreak": 0,
-   "lastRestProbeAt": "2026-12-03T20:36:06.764Z",
+   "lastRestProbeAt": "2026-12-04T20:34:25.691Z",
    "consecutiveErrors": 0,
    "errorAlertSent": false,
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:36:06.764Z",
+   "lastSuccessAt": "2026-12-04T20:34:25.691Z",
    "lastSelfHealedPingAt": "2026-10-06T13:00:45.826Z",
    "lastAlertAt": "2026-11-30T12:49:41.904Z"
   },
   "reveries_site_status": {
-   "lastChecked": "2026-12-03T20:37:11.390Z",
+   "lastChecked": "2026-12-04T20:37:42.697Z",
    "products": {},
    "httpValidators": null,
    "contentHash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
@@ -850,14 +850,14 @@
    "lastAlertAt": "2026-11-02T12:39:32.191Z",
    "lastSelfHealedPingAt": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:37:11.390Z",
+   "lastSuccessAt": "2026-12-04T20:37:42.698Z",
    "lastError": "HTTP 404 for https://www.thereveries.co/shop",
    "lastErrorAt": "2026-10-31T21:55:19.328Z",
    "errorAlertAt": "2026-10-31T15:20:30.218Z",
-   "lastFullFetchAt": "2026-12-03T20:37:11.390Z"
+   "lastFullFetchAt": "2026-12-04T20:37:42.697Z"
   },
   "reveries_official": {
-   "lastChecked": "2026-12-03T20:30:36.493Z",
+   "lastChecked": "2026-12-04T20:33:22.958Z",
    "productCount": 1,
    "products": {
     "the-reveries-10yr-5154-corvids-choice-118-10-proof": {
@@ -878,10 +878,10 @@
     }
    },
    "countBaseline": 1,
-   "emptyStreak": 998,
+   "emptyStreak": 1170,
    "emptyAlertSent": true,
-   "emptyAlertCount": 3,
-   "emptyAlertAt": "2026-11-30T17:54:45.825Z",
+   "emptyAlertCount": 4,
+   "emptyAlertAt": "2026-12-04T17:58:10.676Z",
    "fetchVia": null,
    "fetchViaReason": null,
    "discoveredEmbed": {
@@ -894,12 +894,12 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:30:36.493Z",
+   "lastSuccessAt": "2026-12-04T20:33:22.959Z",
    "lastSelfHealedPingAt": null,
-   "lastAlertAt": "2026-11-30T17:54:45.825Z"
+   "lastAlertAt": "2026-12-04T17:58:10.676Z"
   },
   "russells_reserve_limited": {
-   "lastChecked": "2026-12-03T20:30:39.515Z",
+   "lastChecked": "2026-12-04T20:36:34.624Z",
    "productCount": 7,
    "products": {
     "10-year-old-bourbon": {
@@ -988,7 +988,7 @@
     }
    },
    "httpValidators": {
-    "etag": "\"ba1ae647\"",
+    "etag": "\"dcd1cf61\"",
     "lastModified": "Thu, 05 Nov 2026 20:54:24 GMT"
    },
    "fetchVia": null,
@@ -1002,88 +1002,103 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:30:39.515Z",
+   "lastSuccessAt": "2026-12-04T20:36:34.624Z",
    "lastSelfHealedPingAt": null,
    "lastAlertAt": "2026-09-29T15:40:02.588Z"
   },
   "sharedpour_t8ke_all": {
-   "lastChecked": "2026-12-03T20:37:14.677Z",
-   "productCount": 43,
+   "lastChecked": "2026-12-04T20:36:39.262Z",
+   "productCount": 41,
    "products": {
-    "corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke": {
-     "handle": "corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke",
-     "title": "Corbin Cash 10yr Bourbon Barrel #4 155prf Single Barrel T8KE Single Barrel Select",
-     "vendor": "Corbin Cash",
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"Island In The Sun\" #27706 Stuff & Whiskey Single Barrel Select",
+     "vendor": "The Reveries",
      "productType": "Bourbon",
      "tags": [],
-     "minPrice": 159.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/fe412e46-9baf-f043-8898-ed11c8ec1da3.jpg?v=1792847340",
-     "url": "https://sharedpour.com/products/corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke",
-     "cartUrl": "https://sharedpour.com/cart/49738247078043:1",
-     "listedAt": "2026-12-03T14:33:57-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-03T19:34:31.362Z"
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-08-17at10.45.51.png?v=1786978009",
+     "url": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49062654935195:1",
+     "listedAt": "2026-12-04T15:22:52-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:23:22.949Z"
     },
-    "rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection": {
-     "handle": "rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection",
-     "title": "Rare Character x T8ke Kentucky Straight Single Barrel Bourbon Whiskey 'SOL-098' 67.02% ABV",
-     "vendor": "Rare Character",
+    "the-reveries-27764-shudder-122-30-pf": {
+     "handle": "the-reveries-27764-shudder-122-30-pf",
+     "title": "THE REVERIES 8 Year Kentucky Single Barrel #27764 \"SHUDDER\" 122.30° pf",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/SkeletalLightningBoltonBlack.png?v=1791842609",
+     "url": "https://sharedpour.com/products/the-reveries-27764-shudder-122-30-pf",
+     "cartUrl": "https://sharedpour.com/cart/49366115418267:1",
+     "listedAt": "2026-12-04T15:15:19-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:16:22.360Z"
+    },
+    "the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive": {
+     "handle": "the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive",
+     "title": "THE REVERIES: 9 Year Single Barrel Barrel Proof Selection \"Birthday Brunch\" Stuff & Whiskey Exclusive",
+     "vendor": "The Reveries",
      "productType": "Bourbon",
      "tags": [],
      "minPrice": 109.99,
      "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-11-17at08.19.06.png?v=1794921555",
-     "url": "https://sharedpour.com/products/rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection",
-     "cartUrl": "https://sharedpour.com/cart/50061244792987:1",
-     "listedAt": "2026-12-03T14:31:50-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-03T19:32:13.232Z"
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-08-17at10.46.34.png?v=1786978011",
+     "url": "https://sharedpour.com/products/the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive",
+     "cartUrl": "https://sharedpour.com/cart/49062647464091:1",
+     "listedAt": "2026-12-04T15:09:26-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:10:18.983Z"
     },
-    "knob-creek-bourbon-barrel-23179": {
-     "handle": "knob-creek-bourbon-barrel-23179",
-     "title": "Knob Creek Cask Strength Single Barrel Bourbon T8KE Private Selection 122.1 Proof",
-     "vendor": "Knob Creek",
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"EndAlz\" ENDALZ Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/ENDALZEndalz_1.png?v=1784725042",
+     "url": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49060080025755:1",
+     "listedAt": "2026-12-04T15:07:36-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:08:06.079Z"
+    },
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"Lucky 7\" #T7 Tier 7 Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 79.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/6EFE0454-9D30-4E8E-BCBA-1CC6B19C02A5.png?v=1787953275",
+     "url": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49402095599771:1",
+     "listedAt": "2026-12-04T15:06:10-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:06:58.631Z"
+    },
+    "the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask": {
+     "handle": "the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask",
+     "title": "The Reveries: 8 Year Single Barrel \"Wake of the Ship\" #27440 Barrel Strength Bourbon T8KE Reserve Cask",
+     "vendor": "The Reveries",
      "productType": "Bourbon",
      "tags": [],
      "minPrice": 79.99,
      "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/59cef861-70f4-2d52-c75f-d8be0306e4f7.jpg?v=1795958251",
-     "url": "https://sharedpour.com/products/knob-creek-bourbon-barrel-23179",
-     "cartUrl": "https://sharedpour.com/cart/50125102842011:1",
-     "listedAt": "2026-12-03T14:31:32-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-03T19:32:13.232Z"
-    },
-    "the-reveries-the-deep-tide-2-115-90-proof": {
-     "handle": "the-reveries-the-deep-tide-2-115-90-proof",
-     "title": "THE REVERIES: THE DEEP Kentucky Straight Bourbon Finished In French Oak Casks (Tide 2) 115.90 Proof",
-     "vendor": "The Reveries",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 129.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/e4e71955-137c-a13c-6e0a-40c73da8d1ab.png?v=1793540366",
-     "url": "https://sharedpour.com/products/the-reveries-the-deep-tide-2-115-90-proof",
-     "cartUrl": "https://sharedpour.com/cart/49837103939739:1",
-     "listedAt": "2026-12-03T14:31:24-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-03T19:32:13.232Z"
-    },
-    "reveries-raven-vi-121-40-proof": {
-     "handle": "reveries-raven-vi-121-40-proof",
-     "title": "THE REVERIES \"RAVEN\" Rare Release Batch VI Barrel Strength Bourbon (Fall 2026 Release)",
-     "vendor": "The Reveries",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 159.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/73fab36e-b78e-0c37-93f4-d26cdb5beba6.jpg?v=1794666787",
-     "url": "https://sharedpour.com/products/reveries-raven-vi-121-40-proof",
-     "cartUrl": "https://sharedpour.com/cart/50086056132763:1",
-     "listedAt": "2026-12-03T14:31:19-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-03T19:32:13.232Z"
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/RevPlaceholder.png?v=1773967832",
+     "url": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask",
+     "cartUrl": "https://sharedpour.com/cart/48495052456091:1",
+     "listedAt": "2026-12-04T15:05:04-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
+     "firstSeen": "2026-12-04T20:05:53.196Z"
     },
     "knob-creek-bourbon-rye-barrel-11292": {
      "handle": "knob-creek-bourbon-rye-barrel-11292",
@@ -1097,7 +1112,7 @@
      "url": "https://sharedpour.com/products/knob-creek-bourbon-rye-barrel-11292",
      "cartUrl": "https://sharedpour.com/cart/50125115261083:1",
      "listedAt": "2026-12-03T14:30:48-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-03T19:30:58.243Z"
     },
     "knob-creek-rye-barrel-11291": {
@@ -1112,7 +1127,7 @@
      "url": "https://sharedpour.com/products/knob-creek-rye-barrel-11291",
      "cartUrl": "https://sharedpour.com/cart/50125109526683:1",
      "listedAt": "2026-12-03T14:30:47-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-03T19:30:58.243Z"
     },
     "1792-single-barrel-t8ke-selection": {
@@ -1127,7 +1142,7 @@
      "url": "https://sharedpour.com/products/1792-single-barrel-t8ke-selection",
      "cartUrl": "https://sharedpour.com/cart/49692148990107:1",
      "listedAt": "2026-12-02T14:03:44-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-02T19:04:23.340Z"
     },
     "old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof": {
@@ -1142,7 +1157,7 @@
      "url": "https://sharedpour.com/products/old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof",
      "cartUrl": "https://sharedpour.com/cart/49496609226907:1",
      "listedAt": "2026-12-02T14:00:44-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-02T19:01:03.220Z"
     },
     "blue-note-bourbon-26741-t8ke": {
@@ -1157,23 +1172,8 @@
      "url": "https://sharedpour.com/products/blue-note-bourbon-26741-t8ke",
      "cartUrl": "https://sharedpour.com/cart/49728994312347:1",
      "listedAt": "2026-12-02T13:59:53-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-02T19:01:03.220Z"
-    },
-    "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select": {
-     "handle": "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "title": "Louisville Rickhouse x T8KE 8 Year Double Oaked Single Barrel Bourbon 132.22 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/88e84313-859e-bdf8-dd37-10aa303d1844.jpg?v=1791118799",
-     "url": "https://sharedpour.com/products/louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556212121755:1",
-     "listedAt": "2026-12-02T13:58:06-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-02T18:58:58.059Z"
     },
     "blue-note-rye-18949-t8ke": {
      "handle": "blue-note-rye-18949-t8ke",
@@ -1187,23 +1187,8 @@
      "url": "https://sharedpour.com/products/blue-note-rye-18949-t8ke",
      "cartUrl": "https://sharedpour.com/cart/49728991297691:1",
      "listedAt": "2026-12-02T13:55:51-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-02T18:56:32.138Z"
-    },
-    "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select": {
-     "handle": "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "title": "Nashville Barrel Company x T8KE 35 Year Canadian Whiskey 156.48 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 199.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/30d2382f-edd9-6449-c7a7-4302d5c403ec.jpg?v=1791118872",
-     "url": "https://sharedpour.com/products/nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556194525339:1",
-     "listedAt": "2026-12-02T13:52:21-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-12-02T18:52:49.694Z"
     },
     "penelope-bourbon-x-t8ke-noble-bundle-sauternes-bourbon-tokaji-rye": {
      "handle": "penelope-bourbon-x-t8ke-noble-bundle-sauternes-bourbon-tokaji-rye",
@@ -1217,7 +1202,7 @@
      "url": "https://sharedpour.com/products/penelope-bourbon-x-t8ke-noble-bundle-sauternes-bourbon-tokaji-rye",
      "cartUrl": "https://sharedpour.com/cart/50618785169563:1",
      "listedAt": "2026-12-02T10:09:00-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-12-02T15:12:11.729Z"
     },
     "clear-creek-distillery-x-t8ke-still-strength-high-proof-blue-plum-brandy": {
@@ -1232,7 +1217,7 @@
      "url": "https://sharedpour.com/products/clear-creek-distillery-x-t8ke-still-strength-high-proof-blue-plum-brandy",
      "cartUrl": "https://sharedpour.com/cart/49437664051355:1",
      "listedAt": "2026-11-29T21:26:45-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-30T02:27:47.770Z"
     },
     "clear-creek-distillery-x-t8ke-still-strength-high-proof-pear-brandy": {
@@ -1247,7 +1232,7 @@
      "url": "https://sharedpour.com/products/clear-creek-distillery-x-t8ke-still-strength-high-proof-pear-brandy",
      "cartUrl": "https://sharedpour.com/cart/49437664116891:1",
      "listedAt": "2026-11-29T21:26:23-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-30T02:26:36.476Z"
     },
     "1787-provenance-7-year-eye-of-georgetown-pgt-107pf": {
@@ -1262,7 +1247,7 @@
      "url": "https://sharedpour.com/products/1787-provenance-7-year-eye-of-georgetown-pgt-107pf",
      "cartUrl": "https://sharedpour.com/cart/49688750096539:1",
      "listedAt": "2026-11-28T07:49:24-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-28T12:54:04.377Z"
     },
     "the-reveries-8-year-single-barrel-only-all-the-time-barrel-strength-bourbon-t8ke-reserve-cask": {
@@ -1277,7 +1262,7 @@
      "url": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-only-all-the-time-barrel-strength-bourbon-t8ke-reserve-cask",
      "cartUrl": "https://sharedpour.com/cart/48495077490843:1",
      "listedAt": "2026-11-27T11:07:08-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-27T16:07:50.978Z"
     },
     "the-reveries-8-year-black-is-the-new-orange": {
@@ -1292,7 +1277,7 @@
      "url": "https://sharedpour.com/products/the-reveries-8-year-black-is-the-new-orange",
      "cartUrl": "https://sharedpour.com/cart/49241303056539:1",
      "listedAt": "2026-11-27T10:55:02-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-27T15:57:24.957Z"
     },
     "cinco-sentidos-tobala-con-coyote-t8ke": {
@@ -1307,7 +1292,7 @@
      "url": "https://sharedpour.com/products/cinco-sentidos-tobala-con-coyote-t8ke",
      "cartUrl": "https://sharedpour.com/cart/49345523155099:1",
      "listedAt": "2026-11-25T06:39:53-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-25T11:43:10.034Z"
     },
     "cinco-sentidos-arroqueno-con-tobala": {
@@ -1322,7 +1307,7 @@
      "url": "https://sharedpour.com/products/cinco-sentidos-arroqueno-con-tobala",
      "cartUrl": "https://sharedpour.com/cart/49450640998555:1",
      "listedAt": "2026-11-25T06:39:47-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-25T11:43:10.034Z"
     },
     "cinco-sentidos-cuishe-con-espadin": {
@@ -1337,7 +1322,7 @@
      "url": "https://sharedpour.com/products/cinco-sentidos-cuishe-con-espadin",
      "cartUrl": "https://sharedpour.com/cart/49345525022875:1",
      "listedAt": "2026-11-25T06:38:43-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-25T11:43:10.034Z"
     },
     "old-soul-whiskey-proof-130": {
@@ -1352,7 +1337,7 @@
      "url": "https://sharedpour.com/products/old-soul-whiskey-proof-130",
      "cartUrl": "https://sharedpour.com/cart/50125502578843:1",
      "listedAt": "2026-11-25T06:38:19-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-25T11:43:10.034Z"
     },
     "penelope-noble-ii-tokai-rye-single-barrel-exclusive": {
@@ -1367,7 +1352,7 @@
      "url": "https://sharedpour.com/products/penelope-noble-ii-tokai-rye-single-barrel-exclusive",
      "cartUrl": "https://sharedpour.com/cart/50298141507739:1",
      "listedAt": "2026-11-23T12:55:14-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-23T17:57:14.924Z"
     },
     "green-river-ky-straight-bourbon-single-barrel-endalz-x-t8ke-bourbon-concierge": {
@@ -1382,7 +1367,7 @@
      "url": "https://sharedpour.com/products/green-river-ky-straight-bourbon-single-barrel-endalz-x-t8ke-bourbon-concierge",
      "cartUrl": "https://sharedpour.com/cart/50124934840475:1",
      "listedAt": "2026-11-19T07:31:11-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-19T12:31:46.731Z"
     },
     "augusta-b13-25-3595": {
@@ -1397,7 +1382,7 @@
      "url": "https://sharedpour.com/products/augusta-b13-25-3595",
      "cartUrl": "https://sharedpour.com/cart/49995749261467:1",
      "listedAt": "2026-11-19T07:29:11-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-19T12:29:36.350Z"
     },
     "westward-whiskey-single-barrel-t8ke-910-52-33": {
@@ -1412,7 +1397,7 @@
      "url": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-910-52-33",
      "cartUrl": "https://sharedpour.com/cart/49698205597851:1",
      "listedAt": "2026-11-12T08:55:15-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-12T13:59:27.101Z"
     },
     "westward-whiskey-single-barrel-t8ke-17180-64-7": {
@@ -1427,7 +1412,7 @@
      "url": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-17180-64-7",
      "cartUrl": "https://sharedpour.com/cart/49698203828379:1",
      "listedAt": "2026-11-12T08:55:14-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-12T13:59:27.101Z"
     },
     "old-carter-very-small-batch-bourbon-8-130-prf-bourbon-concierge": {
@@ -1442,23 +1427,8 @@
      "url": "https://sharedpour.com/products/old-carter-very-small-batch-bourbon-8-130-prf-bourbon-concierge",
      "cartUrl": "https://sharedpour.com/cart/49698352038043:1",
      "listedAt": "2026-11-09T17:16:28-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-14T16:41:38.749Z"
-    },
-    "old-t8ke-n-bones-s1377": {
-     "handle": "old-t8ke-n-bones-s1377",
-     "title": "T8KE x Backbone Bourbon Company Old T8KE’N Bones 10 Year TN Rye S1377 -- 126.8 prf",
-     "vendor": "Backbone Bourbon Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/3d38af4d-a5e2-740a-077e-8103a59225f6.jpg?v=1793541422",
-     "url": "https://sharedpour.com/products/old-t8ke-n-bones-s1377",
-     "cartUrl": "https://sharedpour.com/cart/49781838905499:1",
-     "listedAt": "2026-11-06T09:09:53-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
-     "firstSeen": "2026-11-06T14:12:47.461Z"
     },
     "old-dragon-bones-s1131-s1133-s1134-blend": {
      "handle": "old-dragon-bones-s1131-s1133-s1134-blend",
@@ -1472,7 +1442,7 @@
      "url": "https://sharedpour.com/products/old-dragon-bones-s1131-s1133-s1134-blend",
      "cartUrl": "https://sharedpour.com/cart/49781812560027:1",
      "listedAt": "2026-11-06T09:09:53-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-06T14:12:47.461Z"
     },
     "old-t8ke-n-bones-s1371": {
@@ -1487,7 +1457,7 @@
      "url": "https://sharedpour.com/products/old-t8ke-n-bones-s1371",
      "cartUrl": "https://sharedpour.com/cart/49781798011035:1",
      "listedAt": "2026-11-06T09:09:50-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-11-06T14:12:47.461Z"
     },
     "new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon": {
@@ -1502,7 +1472,7 @@
      "url": "https://sharedpour.com/products/new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon",
      "cartUrl": "https://sharedpour.com/cart/49400064540827:1",
      "listedAt": "2026-09-17T06:04:05-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-10-15T17:08:52.811Z"
     },
     "cinco-sentidos-chino-con-alto": {
@@ -1517,7 +1487,7 @@
      "url": "https://sharedpour.com/products/cinco-sentidos-chino-con-alto",
      "cartUrl": "https://sharedpour.com/cart/49345373503643:1",
      "listedAt": "2026-09-11T08:34:22-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-10-15T17:08:52.811Z"
     },
     "provenance-small-batch-kentucky-straight-bourbon": {
@@ -1532,7 +1502,7 @@
      "url": "https://sharedpour.com/products/provenance-small-batch-kentucky-straight-bourbon",
      "cartUrl": "https://sharedpour.com/cart/48872913043611:1",
      "listedAt": "2026-07-09T20:48:45-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T16:44:13.354Z"
     },
     "cinco-sentidos-tepextate-tio-telle-t8ke": {
@@ -1547,7 +1517,7 @@
      "url": "https://sharedpour.com/products/cinco-sentidos-tepextate-tio-telle-t8ke",
      "cartUrl": "https://sharedpour.com/cart/48670330880155:1",
      "listedAt": "2026-06-18T01:50:09-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T18:25:11.230Z"
     },
     "scotch-malt-whisky-society-44-196-properly-nutty-t8ke-x-smws-exclusive-single-cask-18-year-speyside": {
@@ -1562,7 +1532,7 @@
      "url": "https://sharedpour.com/products/scotch-malt-whisky-society-44-196-properly-nutty-t8ke-x-smws-exclusive-single-cask-18-year-speyside",
      "cartUrl": "https://sharedpour.com/cart/48169629843611:1",
      "listedAt": "2026-04-13T02:34:45-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T18:25:11.230Z"
     },
     "neta-pulquero-cenizo-mezcal-celso-garcia-cruz-aficionados": {
@@ -1577,7 +1547,7 @@
      "url": "https://sharedpour.com/products/neta-pulquero-cenizo-mezcal-celso-garcia-cruz-aficionados",
      "cartUrl": "https://sharedpour.com/cart/47854054342811:1",
      "listedAt": "2026-03-16T11:02:16-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T18:25:11.230Z"
     },
     "pm-spirits-project-t8ke-armagnac-bourbon-concierge-105-8-prf": {
@@ -1592,7 +1562,7 @@
      "url": "https://sharedpour.com/products/pm-spirits-project-t8ke-armagnac-bourbon-concierge-105-8-prf",
      "cartUrl": "https://sharedpour.com/cart/47958943432859:1",
      "listedAt": "2026-02-16T11:17:41-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T17:40:18.573Z"
     },
     "aged-ore-4-bottle-caddy-t8ke-limited-release-branded-edition-v-2": {
@@ -1607,7 +1577,7 @@
      "url": "https://sharedpour.com/products/aged-ore-4-bottle-caddy-t8ke-limited-release-branded-edition-v-2",
      "cartUrl": "https://sharedpour.com/cart/47601557536923:1",
      "listedAt": "2025-11-24T07:54:05-05:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T17:40:18.573Z"
     },
     "penelope-project-x-sa-cask-finish": {
@@ -1622,7 +1592,7 @@
      "url": "https://sharedpour.com/products/penelope-project-x-sa-cask-finish",
      "cartUrl": "https://sharedpour.com/cart/47434704650395:1",
      "listedAt": "2025-10-31T17:44:05-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T17:40:18.573Z"
     },
     "agave-spirits-neta-barril-by-nicolas-garcia-vasquez-and-miguel-garcia-ortiz": {
@@ -1637,7 +1607,7 @@
      "url": "https://sharedpour.com/products/agave-spirits-neta-barril-by-nicolas-garcia-vasquez-and-miguel-garcia-ortiz",
      "cartUrl": "https://sharedpour.com/cart/47157293351067:1",
      "listedAt": "2025-10-27T07:11:38-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T17:40:18.573Z"
     },
     "provenance-7-year-single-barrel-kentucky-straight-bourbon": {
@@ -1652,22 +1622,22 @@
      "url": "https://sharedpour.com/products/provenance-7-year-single-barrel-kentucky-straight-bourbon",
      "cartUrl": "https://sharedpour.com/cart/46946237743259:1",
      "listedAt": "2025-08-06T10:58:03-04:00",
-     "updatedAt": "2026-12-03T15:31:45-05:00",
+     "updatedAt": "2026-12-04T15:36:39-05:00",
      "firstSeen": "2026-07-10T16:44:13.354Z"
     }
    },
    "pageCount": 1,
    "httpValidators": {
-    "etag": "\"sfr:computation:v2:caee59b8fb35f7ea0559226db8fe8ebcf813b0b6a940f5f324f47b95bb728e62\"",
+    "etag": "\"sfr:computation:v2:eed6d17af97a57bbdb8b7012bfd65fba7a8f003d263c0d309f72eba913c35846\"",
     "lastModified": null
    },
    "fetchVia": null,
    "fetchViaReason": null,
-   "lastFullFetchAt": "2026-12-03T20:31:45.548Z",
+   "lastFullFetchAt": "2026-12-04T20:36:39.262Z",
    "preferFallback": false,
    "fallbackStreak": 0,
-   "lastRestProbeAt": "2026-12-03T20:31:45.548Z",
-   "countBaseline": 126,
+   "lastRestProbeAt": "2026-12-04T20:36:39.262Z",
+   "countBaseline": 124,
    "driftStreak": 0,
    "driftAlertSent": false,
    "driftAlertAt": null,
@@ -1676,13 +1646,13 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:37:14.677Z",
+   "lastSuccessAt": "2026-12-04T20:36:39.263Z",
    "lastSelfHealedPingAt": "2026-11-14T16:39:26.376Z",
-   "lastAlertAt": "2026-12-03T19:34:31.362Z"
+   "lastAlertAt": "2026-12-04T20:31:08.562Z"
   },
   "sharedpour_channel": {
-   "lastChecked": "2026-12-03T20:33:49.938Z",
-   "productCount": 122,
+   "lastChecked": "2026-12-04T20:34:31.368Z",
+   "productCount": 120,
    "products": {
     "klocke-estate-curacao": {
      "handle": "klocke-estate-curacao",
@@ -1713,7 +1683,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-madagascar-cognac-cask-bourbon-whiskey",
      "cartUrl": "https://sharedpour.com/cart/50298343030939:1",
      "listedAt": "2026-11-18T16:33:10Z",
-     "updatedAt": "2026-12-03T11:29:50Z",
+     "updatedAt": "2026-12-04T15:16:11Z",
      "firstSeen": "2026-11-18T16:33:19.114Z"
     },
     "penelope-noble-ii-tokai-rye-single-barrel-exclusive": {
@@ -1729,7 +1699,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-noble-ii-tokai-rye-single-barrel-exclusive",
      "cartUrl": "https://sharedpour.com/cart/50298141507739:1",
      "listedAt": "2026-11-23T17:55:14Z",
-     "updatedAt": "2026-12-03T18:31:15Z",
+     "updatedAt": "2026-12-04T19:51:31Z",
      "firstSeen": "2026-11-23T17:56:01.685Z"
     },
     "shenks-homestead-2026-sour-mash-whiskey": {
@@ -1761,7 +1731,7 @@
      "pageUrl": "https://sharedpour.com/products/old-soul-whiskey-proof-130",
      "cartUrl": "https://sharedpour.com/cart/50125502578843:1",
      "listedAt": "2026-11-25T11:38:19Z",
-     "updatedAt": "2026-12-03T02:18:06Z",
+     "updatedAt": "2026-12-04T18:55:28Z",
      "firstSeen": "2026-11-25T11:43:14.831Z"
     },
     "old-soul-tintype-3": {
@@ -1825,7 +1795,7 @@
      "pageUrl": "https://sharedpour.com/products/knob-creek-bourbon-rye-barrel-11292",
      "cartUrl": "https://sharedpour.com/cart/50125115261083:1",
      "listedAt": "2026-12-03T19:30:48Z",
-     "updatedAt": "2026-12-03T19:30:48Z",
+     "updatedAt": "2026-12-04T18:38:35Z",
      "firstSeen": "2026-12-03T19:32:17.063Z"
     },
     "knob-creek-rye-barrel-11291": {
@@ -1841,23 +1811,7 @@
      "pageUrl": "https://sharedpour.com/products/knob-creek-rye-barrel-11291",
      "cartUrl": "https://sharedpour.com/cart/50125109526683:1",
      "listedAt": "2026-12-03T19:30:47Z",
-     "updatedAt": "2026-12-03T19:30:47Z",
-     "firstSeen": "2026-12-03T19:32:17.063Z"
-    },
-    "knob-creek-bourbon-barrel-23179": {
-     "handle": "knob-creek-bourbon-barrel-23179",
-     "title": "Knob Creek Cask Strength Single Barrel Bourbon T8KE Private Selection 122.1 Proof",
-     "vendor": "Knob Creek",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 79.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/59cef861-70f4-2d52-c75f-d8be0306e4f7.jpg?v=1795958251",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/knob-creek-bourbon-barrel-23179",
-     "cartUrl": "https://sharedpour.com/cart/50125102842011:1",
-     "listedAt": "2026-12-03T19:31:32Z",
-     "updatedAt": "2026-12-03T19:31:32Z",
+     "updatedAt": "2026-12-04T18:38:36Z",
      "firstSeen": "2026-12-03T19:32:17.063Z"
     },
     "green-river-ky-straight-bourbon-single-barrel-endalz-x-t8ke-bourbon-concierge": {
@@ -1892,38 +1846,6 @@
      "updatedAt": "2026-11-11T04:59:32Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
-    "reveries-raven-vi-121-40-proof": {
-     "handle": "reveries-raven-vi-121-40-proof",
-     "title": "THE REVERIES \"RAVEN\" Rare Release Batch VI Barrel Strength Bourbon (Fall 2026 Release)",
-     "vendor": "The Reveries",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 159.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/73fab36e-b78e-0c37-93f4-d26cdb5beba6.jpg?v=1794666787",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/reveries-raven-vi-121-40-proof",
-     "cartUrl": "https://sharedpour.com/cart/50086056132763:1",
-     "listedAt": "2026-12-03T19:31:19Z",
-     "updatedAt": "2026-12-03T19:32:25Z",
-     "firstSeen": "2026-12-03T19:32:17.063Z"
-    },
-    "rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection": {
-     "handle": "rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection",
-     "title": "Rare Character x T8ke Kentucky Straight Single Barrel Bourbon Whiskey 'SOL-098' 67.02% ABV",
-     "vendor": "Rare Character",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 109.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-11-17at08.19.06.png?v=1794921555",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/rare-character-single-barrel-series-t8ke-sol-98-barrel-strength-bourbon-selection",
-     "cartUrl": "https://sharedpour.com/cart/50061244792987:1",
-     "listedAt": "2026-12-03T19:31:50Z",
-     "updatedAt": "2026-12-03T19:31:51Z",
-     "firstSeen": "2026-12-03T19:32:17.063Z"
-    },
     "copper-caskn-bourbon-the-bourbon-judge": {
      "handle": "copper-caskn-bourbon-the-bourbon-judge",
      "title": "Copper & Cask Bourbon MT-1334-FG The Bourbon Judge Private Selection",
@@ -1937,7 +1859,7 @@
      "pageUrl": "https://sharedpour.com/products/copper-caskn-bourbon-the-bourbon-judge",
      "cartUrl": "https://sharedpour.com/cart/50059975753883:1",
      "listedAt": "2026-11-25T23:22:37Z",
-     "updatedAt": "2026-12-03T20:18:01Z",
+     "updatedAt": "2026-12-04T04:49:12Z",
      "firstSeen": "2026-11-25T23:24:37.935Z"
     },
     "high-wire-distilling-jimmy-red-single-barrel-the-bourbon-judge-selection": {
@@ -1953,7 +1875,7 @@
      "pageUrl": "https://sharedpour.com/products/high-wire-distilling-jimmy-red-single-barrel-the-bourbon-judge-selection",
      "cartUrl": "https://sharedpour.com/cart/50059663507611:1",
      "listedAt": "2026-11-25T23:22:31Z",
-     "updatedAt": "2026-12-03T16:27:36Z",
+     "updatedAt": "2026-12-04T04:49:14Z",
      "firstSeen": "2026-11-25T23:24:37.935Z"
     },
     "augusta-b13-25-3595": {
@@ -1969,7 +1891,7 @@
      "pageUrl": "https://sharedpour.com/products/augusta-b13-25-3595",
      "cartUrl": "https://sharedpour.com/cart/49995749261467:1",
      "listedAt": "2026-11-19T12:29:11Z",
-     "updatedAt": "2026-11-30T18:16:08Z",
+     "updatedAt": "2026-12-04T18:16:06Z",
      "firstSeen": "2026-11-19T12:29:40.081Z"
     },
     "little-book-whiskey-2026": {
@@ -2052,22 +1974,6 @@
      "updatedAt": "2026-12-02T03:13:20Z",
      "firstSeen": "2026-11-14T15:39:04.677Z"
     },
-    "the-reveries-the-deep-tide-2-115-90-proof": {
-     "handle": "the-reveries-the-deep-tide-2-115-90-proof",
-     "title": "THE REVERIES: THE DEEP Kentucky Straight Bourbon Finished In French Oak Casks (Tide 2) 115.90 Proof",
-     "vendor": "The Reveries",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 129.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/e4e71955-137c-a13c-6e0a-40c73da8d1ab.png?v=1793540366",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/the-reveries-the-deep-tide-2-115-90-proof",
-     "cartUrl": "https://sharedpour.com/cart/49837103939739:1",
-     "listedAt": "2026-12-03T19:31:24Z",
-     "updatedAt": "2026-12-03T19:31:26Z",
-     "firstSeen": "2026-12-03T19:32:17.063Z"
-    },
     "hardins-creek-bourbon-712657": {
      "handle": "hardins-creek-bourbon-712657",
      "title": "Hardin's Creek Bourbon Distillation Series Release 2 “Middle Distillation Profile”",
@@ -2116,22 +2022,6 @@
      "updatedAt": "2026-11-28T01:35:41Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
-    "old-t8ke-n-bones-s1377": {
-     "handle": "old-t8ke-n-bones-s1377",
-     "title": "T8KE x Backbone Bourbon Company Old T8KE’N Bones 10 Year TN Rye S1377 -- 126.8 prf",
-     "vendor": "Backbone Bourbon Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/3d38af4d-a5e2-740a-077e-8103a59225f6.jpg?v=1793541422",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/old-t8ke-n-bones-s1377",
-     "cartUrl": "https://sharedpour.com/cart/49781838905499:1",
-     "listedAt": "2026-11-06T14:09:53Z",
-     "updatedAt": "2026-12-01T21:08:42Z",
-     "firstSeen": "2026-11-09T20:31:45.517Z"
-    },
     "old-dragon-bones-s1131-s1133-s1134-blend": {
      "handle": "old-dragon-bones-s1131-s1133-s1134-blend",
      "title": "T8KE x Backbone Bourbon Company Old Dragon Bones 21 Year Exclusive Blend -- 135.6 prf",
@@ -2145,7 +2035,7 @@
      "pageUrl": "https://sharedpour.com/products/old-dragon-bones-s1131-s1133-s1134-blend",
      "cartUrl": "https://sharedpour.com/cart/49781812560027:1",
      "listedAt": "2026-11-06T14:09:53Z",
-     "updatedAt": "2026-12-03T05:46:22Z",
+     "updatedAt": "2026-12-04T19:04:41Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "old-t8ke-n-bones-s1371": {
@@ -2161,7 +2051,7 @@
      "pageUrl": "https://sharedpour.com/products/old-t8ke-n-bones-s1371",
      "cartUrl": "https://sharedpour.com/cart/49781798011035:1",
      "listedAt": "2026-11-06T14:09:50Z",
-     "updatedAt": "2026-12-01T21:08:47Z",
+     "updatedAt": "2026-12-04T16:12:02Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "brook-hill-picture-that-15yr-ky-bourbon-bourbon-whiskey-115-34-proof": {
@@ -2178,9 +2068,7 @@
      "cartUrl": "https://sharedpour.com/cart/49759423103131:1",
      "listedAt": "2026-10-28T12:20:57Z",
      "updatedAt": "2026-12-01T03:13:23Z",
-     "firstSeen": "2026-11-09T20:31:45.517Z",
-     "prevPrice": 999.99,
-     "priceChangedAt": "2026-11-27T19:57:43.498Z"
+     "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "rare-perfection-10-private-selection": {
      "handle": "rare-perfection-10-private-selection",
@@ -2195,7 +2083,7 @@
      "pageUrl": "https://sharedpour.com/products/rare-perfection-10-private-selection",
      "cartUrl": "https://sharedpour.com/cart/49752143429787:1",
      "listedAt": "2026-12-02T18:57:08Z",
-     "updatedAt": "2026-12-02T18:57:16Z",
+     "updatedAt": "2026-12-04T12:46:50Z",
      "firstSeen": "2026-12-02T18:57:52.586Z"
     },
     "klocke-estate-bittersweet-vermouth": {
@@ -2278,22 +2166,6 @@
      "updatedAt": "2026-12-03T02:32:49Z",
      "firstSeen": "2026-11-29T16:30:37.998Z"
     },
-    "corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke": {
-     "handle": "corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke",
-     "title": "Corbin Cash 10yr Bourbon Barrel #4 155prf Single Barrel T8KE Single Barrel Select",
-     "vendor": "Corbin Cash",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 159.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/fe412e46-9baf-f043-8898-ed11c8ec1da3.jpg?v=1792847340",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/corbin-cash-10yr-bourbon-barrel-4-155prf-single-barrel-t8ke",
-     "cartUrl": "https://sharedpour.com/cart/49738247078043:1",
-     "listedAt": "2026-12-03T19:33:57Z",
-     "updatedAt": "2026-12-03T19:33:58Z",
-     "firstSeen": "2026-12-03T19:34:37.405Z"
-    },
     "corbin-cash-11yr-old-merced-rye-single-barrel-barrel-38-141-4-prf": {
      "handle": "corbin-cash-11yr-old-merced-rye-single-barrel-barrel-38-141-4-prf",
      "title": "Corbin Cash 11yr Merced Rye Barrel #38 141.4 Prf -- 2TEN90",
@@ -2307,7 +2179,7 @@
      "pageUrl": "https://sharedpour.com/products/corbin-cash-11yr-old-merced-rye-single-barrel-barrel-38-141-4-prf",
      "cartUrl": "https://sharedpour.com/cart/49738209263771:1",
      "listedAt": "2026-11-07T00:22:24Z",
-     "updatedAt": "2026-12-02T04:23:35Z",
+     "updatedAt": "2026-12-04T16:10:23Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "blue-note-bourbon-26741-t8ke": {
@@ -2355,7 +2227,7 @@
      "pageUrl": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-910-52-33",
      "cartUrl": "https://sharedpour.com/cart/49698205597851:1",
      "listedAt": "2026-11-12T13:55:15Z",
-     "updatedAt": "2026-12-01T18:36:36Z",
+     "updatedAt": "2026-12-03T20:48:16Z",
      "firstSeen": "2026-11-12T13:57:03.042Z"
     },
     "westward-whiskey-single-barrel-t8ke-17180-64-7": {
@@ -2371,7 +2243,7 @@
      "pageUrl": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-17180-64-7",
      "cartUrl": "https://sharedpour.com/cart/49698203828379:1",
      "listedAt": "2026-11-12T13:55:14Z",
-     "updatedAt": "2026-12-02T04:26:13Z",
+     "updatedAt": "2026-12-04T16:10:25Z",
      "firstSeen": "2026-11-12T13:57:03.042Z"
     },
     "1792-single-barrel-t8ke-selection": {
@@ -2387,7 +2259,7 @@
      "pageUrl": "https://sharedpour.com/products/1792-single-barrel-t8ke-selection",
      "cartUrl": "https://sharedpour.com/cart/49692148990107:1",
      "listedAt": "2026-12-02T19:03:44Z",
-     "updatedAt": "2026-12-03T02:34:06Z",
+     "updatedAt": "2026-12-04T05:25:55Z",
      "firstSeen": "2026-12-02T19:04:29.654Z"
     },
     "1787-provenance-7-year-eye-of-georgetown-pgt-107pf": {
@@ -2403,7 +2275,7 @@
      "pageUrl": "https://sharedpour.com/products/1787-provenance-7-year-eye-of-georgetown-pgt-107pf",
      "cartUrl": "https://sharedpour.com/cart/49688750096539:1",
      "listedAt": "2026-11-28T12:49:24Z",
-     "updatedAt": "2026-12-02T09:48:56Z",
+     "updatedAt": "2026-12-03T21:29:25Z",
      "firstSeen": "2026-11-28T12:52:53.222Z"
     },
     "bourbonfinds-kentucky-straight-bourbon-whiskey-knf-204": {
@@ -2419,7 +2291,7 @@
      "pageUrl": "https://sharedpour.com/products/bourbonfinds-kentucky-straight-bourbon-whiskey-knf-204",
      "cartUrl": "https://sharedpour.com/cart/49683588055195:1",
      "listedAt": "2026-11-10T21:49:13Z",
-     "updatedAt": "2026-12-03T03:02:02Z",
+     "updatedAt": "2026-12-04T05:25:55Z",
      "firstSeen": "2026-11-10T21:52:16.067Z"
     },
     "whistlepig-boss-hog-xiii-the-golden-pharaoh": {
@@ -2438,38 +2310,6 @@
      "updatedAt": "2026-11-30T02:49:23Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
-    "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select": {
-     "handle": "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "title": "Louisville Rickhouse x T8KE 8 Year Double Oaked Single Barrel Bourbon 132.22 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/88e84313-859e-bdf8-dd37-10aa303d1844.jpg?v=1791118799",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556212121755:1",
-     "listedAt": "2026-12-02T18:58:06Z",
-     "updatedAt": "2026-12-03T04:46:00Z",
-     "firstSeen": "2026-12-02T18:59:03.862Z"
-    },
-    "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select": {
-     "handle": "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "title": "Nashville Barrel Company x T8KE 35 Year Canadian Whiskey 156.48 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 199.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/30d2382f-edd9-6449-c7a7-4302d5c403ec.jpg?v=1791118872",
-     "url": "https://sharedpour.com",
-     "pageUrl": "https://sharedpour.com/products/nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556194525339:1",
-     "listedAt": "2026-12-02T18:52:21Z",
-     "updatedAt": "2026-12-03T04:45:56Z",
-     "firstSeen": "2026-12-02T18:52:56.052Z"
-    },
     "old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof": {
      "handle": "old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof",
      "title": "Old Forester Barrel Strength Single Barrel Bourbon - ENDALZ & T8KE - 135.1 Proof",
@@ -2483,7 +2323,7 @@
      "pageUrl": "https://sharedpour.com/products/old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof",
      "cartUrl": "https://sharedpour.com/cart/49496609226907:1",
      "listedAt": "2026-12-02T19:00:44Z",
-     "updatedAt": "2026-12-03T20:20:32Z",
+     "updatedAt": "2026-12-04T19:05:26Z",
      "firstSeen": "2026-12-02T19:01:07.871Z"
     },
     "cinco-sentidos-arroqueno-con-tobala": {
@@ -2499,7 +2339,7 @@
      "pageUrl": "https://sharedpour.com/products/cinco-sentidos-arroqueno-con-tobala",
      "cartUrl": "https://sharedpour.com/cart/49450640998555:1",
      "listedAt": "2026-11-25T11:39:47Z",
-     "updatedAt": "2026-11-25T22:42:24Z",
+     "updatedAt": "2026-12-04T18:15:44Z",
      "firstSeen": "2026-11-25T11:43:14.831Z"
     },
     "clear-creek-distillery-x-t8ke-still-strength-high-proof-pear-brandy": {
@@ -2515,7 +2355,7 @@
      "pageUrl": "https://sharedpour.com/products/clear-creek-distillery-x-t8ke-still-strength-high-proof-pear-brandy",
      "cartUrl": "https://sharedpour.com/cart/49437664116891:1",
      "listedAt": "2026-11-30T02:26:23Z",
-     "updatedAt": "2026-12-02T06:32:55Z",
+     "updatedAt": "2026-12-04T18:15:54Z",
      "firstSeen": "2026-11-30T02:27:52.339Z"
     },
     "clear-creek-distillery-x-t8ke-still-strength-high-proof-blue-plum-brandy": {
@@ -2550,6 +2390,22 @@
      "updatedAt": "2026-12-03T19:31:03Z",
      "firstSeen": "2026-12-03T19:32:17.063Z"
     },
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"Lucky 7\" #T7 Tier 7 Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 79.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/6EFE0454-9D30-4E8E-BCBA-1CC6B19C02A5.png?v=1787953275",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-lucky-7-t7-tier-7-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49402095599771:1",
+     "listedAt": "2026-12-04T20:06:10Z",
+     "updatedAt": "2026-12-04T20:06:17Z",
+     "firstSeen": "2026-12-04T20:07:02.790Z"
+    },
     "new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon": {
      "handle": "new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon",
      "title": "New Louisville Barrel House x T8KE “T8KE Honey” Single Barrel Barrel Proof Bourbon Selection",
@@ -2563,7 +2419,7 @@
      "pageUrl": "https://sharedpour.com/products/new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon",
      "cartUrl": "https://sharedpour.com/cart/49400064540827:1",
      "listedAt": "2026-09-17T10:04:05Z",
-     "updatedAt": "2026-12-02T15:23:12Z",
+     "updatedAt": "2026-12-04T18:31:47Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "backbone-bourbon-company-s1165-oloroso-finished-single-barrel-bourbon-stuff-whiskey-selection": {
@@ -2595,8 +2451,24 @@
      "pageUrl": "https://sharedpour.com/products/backbone-bourbon-company-s461-port-finished-single-barrel-bourbon-dusty-dan-selection",
      "cartUrl": "https://sharedpour.com/cart/49372563079323:1",
      "listedAt": "2026-11-24T21:55:52Z",
-     "updatedAt": "2026-11-24T21:55:53Z",
+     "updatedAt": "2026-12-04T17:58:51Z",
      "firstSeen": "2026-11-24T21:58:36.763Z"
+    },
+    "the-reveries-27764-shudder-122-30-pf": {
+     "handle": "the-reveries-27764-shudder-122-30-pf",
+     "title": "THE REVERIES 8 Year Kentucky Single Barrel #27764 \"SHUDDER\" 122.30° pf",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/SkeletalLightningBoltonBlack.png?v=1791842609",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-27764-shudder-122-30-pf",
+     "cartUrl": "https://sharedpour.com/cart/49366115418267:1",
+     "listedAt": "2026-12-04T20:15:19Z",
+     "updatedAt": "2026-12-04T20:28:41Z",
+     "firstSeen": "2026-12-04T20:15:20.505Z"
     },
     "cinco-sentidos-cuishe-con-espadin": {
      "handle": "cinco-sentidos-cuishe-con-espadin",
@@ -2627,7 +2499,7 @@
      "pageUrl": "https://sharedpour.com/products/cinco-sentidos-tobala-con-coyote-t8ke",
      "cartUrl": "https://sharedpour.com/cart/49345523155099:1",
      "listedAt": "2026-11-25T11:39:53Z",
-     "updatedAt": "2026-11-25T22:49:37Z",
+     "updatedAt": "2026-12-04T18:15:55Z",
      "firstSeen": "2026-11-25T11:43:14.831Z"
     },
     "cinco-sentidos-chino-con-alto": {
@@ -2723,7 +2595,7 @@
      "pageUrl": "https://sharedpour.com/products/new-holland-beer-barrel-bourbon-2ten90-private-selection-2nd",
      "cartUrl": "https://sharedpour.com/cart/49242327416987:1",
      "listedAt": "2026-12-03T19:31:09Z",
-     "updatedAt": "2026-12-03T19:31:09Z",
+     "updatedAt": "2026-12-04T02:22:59Z",
      "firstSeen": "2026-12-03T19:32:17.063Z"
     },
     "the-reveries-8-year-black-is-the-new-orange": {
@@ -2739,7 +2611,7 @@
      "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-black-is-the-new-orange",
      "cartUrl": "https://sharedpour.com/cart/49241303056539:1",
      "listedAt": "2026-11-27T15:55:02Z",
-     "updatedAt": "2026-12-02T14:49:26Z",
+     "updatedAt": "2026-12-04T02:24:43Z",
      "firstSeen": "2026-11-27T15:56:12.327Z"
     },
     "almatitantequila-reposado": {
@@ -2789,6 +2661,54 @@
      "listedAt": "2026-07-31T00:40:04Z",
      "updatedAt": "2026-09-29T04:56:56Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
+    },
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"Island In The Sun\" #27706 Stuff & Whiskey Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-08-17at10.45.51.png?v=1786978009",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-island-in-the-sun-stuff-whiskey-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49062654935195:1",
+     "listedAt": "2026-12-04T20:22:52Z",
+     "updatedAt": "2026-12-04T20:32:07Z",
+     "firstSeen": "2026-12-04T20:23:28.139Z"
+    },
+    "the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive": {
+     "handle": "the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive",
+     "title": "THE REVERIES: 9 Year Single Barrel Barrel Proof Selection \"Birthday Brunch\" Stuff & Whiskey Exclusive",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 109.99,
+     "available": false,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/Screenshot2026-08-17at10.46.34.png?v=1786978011",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-9-year-single-barrel-barrel-proof-selection-birthday-brunch-stuff-whiskey-exclusive",
+     "cartUrl": "https://sharedpour.com/cart/49062647464091:1",
+     "listedAt": "2026-12-04T20:09:26Z",
+     "updatedAt": "2026-12-04T20:26:02Z",
+     "firstSeen": "2026-12-04T20:10:24.104Z"
+    },
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"EndAlz\" ENDALZ Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/ENDALZEndalz_1.png?v=1784725042",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49060080025755:1",
+     "listedAt": "2026-12-04T20:07:36Z",
+     "updatedAt": "2026-12-04T20:28:48Z",
+     "firstSeen": "2026-12-04T20:08:10.358Z"
     },
     "seven-shepherds-founders-release-bourbon": {
      "handle": "seven-shepherds-founders-release-bourbon",
@@ -2931,7 +2851,7 @@
      "pageUrl": "https://sharedpour.com/products/mystery-non-whiskey-sale",
      "cartUrl": "https://sharedpour.com/cart/48687248801947:1",
      "listedAt": "2026-06-05T16:51:27Z",
-     "updatedAt": "2026-11-27T15:42:54Z",
+     "updatedAt": "2026-12-03T21:46:23Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "mystery-whiskey-sale-tier-2": {
@@ -2995,7 +2915,7 @@
      "pageUrl": "https://sharedpour.com/products/blood-oath-pact-12",
      "cartUrl": "https://sharedpour.com/cart/48646873088155:1",
      "listedAt": "2026-05-27T19:42:29Z",
-     "updatedAt": "2026-12-03T19:23:57Z",
+     "updatedAt": "2026-12-04T14:30:47Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "sons-of-vancouver-wheated-rye-whiskey": {
@@ -3059,7 +2979,7 @@
      "pageUrl": "https://sharedpour.com/products/backbone-bourbon-company-auld-blow-in-scotch-whisky",
      "cartUrl": "https://sharedpour.com/cart/48552052555931:1",
      "listedAt": "2026-06-03T19:27:19Z",
-     "updatedAt": "2026-11-23T01:52:57Z",
+     "updatedAt": "2026-12-04T18:24:56Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "remus-experiment-series-2": {
@@ -3091,8 +3011,24 @@
      "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-only-all-the-time-barrel-strength-bourbon-t8ke-reserve-cask",
      "cartUrl": "https://sharedpour.com/cart/48495077490843:1",
      "listedAt": "2026-11-27T16:07:07Z",
-     "updatedAt": "2026-12-03T02:34:09Z",
+     "updatedAt": "2026-12-04T02:24:44Z",
      "firstSeen": "2026-11-27T16:07:54.552Z"
+    },
+    "the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask": {
+     "handle": "the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask",
+     "title": "The Reveries: 8 Year Single Barrel \"Wake of the Ship\" #27440 Barrel Strength Bourbon T8KE Reserve Cask",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 79.99,
+     "available": false,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/RevPlaceholder.png?v=1773967832",
+     "url": "https://sharedpour.com",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-wake-of-the-ship-barrel-strength-bourbon-t8ke-reserve-cask",
+     "cartUrl": "https://sharedpour.com/cart/48495052456091:1",
+     "listedAt": "2026-12-04T20:05:04Z",
+     "updatedAt": "2026-12-04T20:25:46Z",
+     "firstSeen": "2026-12-04T20:05:57.137Z"
     },
     "stillmans-sonder-10-year-straight-bourbon": {
      "handle": "stillmans-sonder-10-year-straight-bourbon",
@@ -3155,7 +3091,7 @@
      "pageUrl": "https://sharedpour.com/products/pm-spirits-project-t8ke-armagnac-bourbon-concierge-105-8-prf",
      "cartUrl": "https://sharedpour.com/cart/47958943432859:1",
      "listedAt": "2026-02-16T16:17:41Z",
-     "updatedAt": "2026-12-02T20:32:06Z",
+     "updatedAt": "2026-12-04T19:51:29Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "penelope-ready-to-pour-cocktails-apple-cinnamon": {
@@ -3187,7 +3123,7 @@
      "pageUrl": "https://sharedpour.com/products/neta-pulquero-cenizo-mezcal-celso-garcia-cruz-aficionados",
      "cartUrl": "https://sharedpour.com/cart/47854054342811:1",
      "listedAt": "2026-03-16T15:02:16Z",
-     "updatedAt": "2026-11-27T21:28:06Z",
+     "updatedAt": "2026-12-04T19:50:17Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "dulce-oro-reposado-tequila": {
@@ -3251,7 +3187,7 @@
      "pageUrl": "https://sharedpour.com/products/traverse-city-whiskey-company-finishing-series-cab-franc-finish",
      "cartUrl": "https://sharedpour.com/cart/47601538039963:1",
      "listedAt": "2026-06-29T14:54:08Z",
-     "updatedAt": "2026-12-03T18:44:22Z",
+     "updatedAt": "2026-12-04T00:32:57Z",
      "firstSeen": "2026-11-09T20:31:45.517Z",
      "prevPrice": 59.99,
      "priceChangedAt": "2026-12-03T17:44:43.838Z"
@@ -3285,7 +3221,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-project-x-sa-cask-finish",
      "cartUrl": "https://sharedpour.com/cart/47434704650395:1",
      "listedAt": "2025-10-31T21:44:05Z",
-     "updatedAt": "2026-12-03T11:30:31Z",
+     "updatedAt": "2026-12-04T18:11:06Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "stillmans-sonder-10-year-american-single-malt-whiskey": {
@@ -3365,7 +3301,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-bourbon-f-ck-cancer-limited-edition-cask-strength-2025-release-fall-2025-release",
      "cartUrl": "https://sharedpour.com/cart/47056504979611:1",
      "listedAt": "2025-08-24T23:27:33Z",
-     "updatedAt": "2026-12-03T12:30:16Z",
+     "updatedAt": "2026-12-04T18:10:57Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "provenance-7-year-single-barrel-kentucky-straight-bourbon": {
@@ -3413,7 +3349,7 @@
      "pageUrl": "https://sharedpour.com/products/backbone-old-bones-rye-15-year",
      "cartUrl": "https://sharedpour.com/cart/44320003850395:1",
      "listedAt": "2026-06-03T20:37:17Z",
-     "updatedAt": "2026-11-30T22:10:00Z",
+     "updatedAt": "2026-12-03T21:13:46Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "berens-old-fashioned-brandy": {
@@ -3429,7 +3365,7 @@
      "pageUrl": "https://sharedpour.com/products/berens-old-fashioned-brandy",
      "cartUrl": "https://sharedpour.com/cart/44150001762459:1",
      "listedAt": "2024-02-14T15:35:04Z",
-     "updatedAt": "2026-12-03T03:42:30Z",
+     "updatedAt": "2026-12-04T16:24:07Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "backbone-bourbon-almost-old-bones-9-year-reservve": {
@@ -3509,7 +3445,7 @@
      "pageUrl": "https://sharedpour.com/products/deaths-door-gin",
      "cartUrl": "https://sharedpour.com/cart/43095676092571:1",
      "listedAt": "2023-04-10T14:02:35Z",
-     "updatedAt": "2026-11-29T01:43:47Z",
+     "updatedAt": "2026-12-03T21:14:15Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "old-weller-antiqueowa-107-750ml": {
@@ -3621,7 +3557,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-bbn-four-grain-bbn",
      "cartUrl": "https://sharedpour.com/cart/41583856746651:1",
      "listedAt": "2023-04-10T14:01:46Z",
-     "updatedAt": "2026-11-27T20:49:40Z",
+     "updatedAt": "2026-12-04T00:32:23Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     },
     "blantons-gold-edition": {
@@ -3637,14 +3573,14 @@
      "pageUrl": "https://sharedpour.com/products/blantons-gold-edition",
      "cartUrl": "https://sharedpour.com/cart/35380277575835:1",
      "listedAt": "2025-03-09T18:51:17Z",
-     "updatedAt": "2026-11-26T01:00:57Z",
+     "updatedAt": "2026-12-04T02:05:33Z",
      "firstSeen": "2026-11-09T20:31:45.517Z"
     }
    },
    "httpValidators": null,
    "fetchVia": null,
    "fetchViaReason": null,
-   "countBaseline": 122,
+   "countBaseline": 120,
    "driftStreak": 0,
    "driftAlertSent": false,
    "driftAlertAt": null,
@@ -3653,13 +3589,13 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:33:49.939Z",
+   "lastSuccessAt": "2026-12-04T20:34:31.369Z",
    "lastSelfHealedPingAt": null,
-   "lastAlertAt": "2026-12-03T19:34:37.406Z"
+   "lastAlertAt": "2026-12-04T20:23:28.139Z"
   },
   "t8ke_releases": {
-   "lastChecked": "2026-12-03T20:33:54.158Z",
-   "productCount": 25,
+   "lastChecked": "2026-12-04T20:32:10.098Z",
+   "productCount": 23,
    "products": {
     "penelope-noble-ii-tokai-rye-single-barrel-exclusive": {
      "handle": "penelope-noble-ii-tokai-rye-single-barrel-exclusive",
@@ -3674,7 +3610,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-noble-ii-tokai-rye-single-barrel-exclusive",
      "cartUrl": "https://sharedpour.com/cart/50298141507739:1",
      "listedAt": "2026-11-23T17:55:14Z",
-     "updatedAt": "2026-12-03T18:31:15Z",
+     "updatedAt": "2026-12-04T19:51:31Z",
      "firstSeen": "2026-12-02T18:39:46.474Z"
     },
     "old-soul-whiskey-proof-130": {
@@ -3690,8 +3626,24 @@
      "pageUrl": "https://sharedpour.com/products/old-soul-whiskey-proof-130",
      "cartUrl": "https://sharedpour.com/cart/50125502578843:1",
      "listedAt": "2026-11-25T11:38:19Z",
-     "updatedAt": "2026-12-03T02:18:06Z",
+     "updatedAt": "2026-12-04T18:55:28Z",
      "firstSeen": "2026-11-25T11:44:31.113Z"
+    },
+    "knob-creek-bourbon-rye-barrel-11292": {
+     "handle": "knob-creek-bourbon-rye-barrel-11292",
+     "title": "Knob Creek Cask Strength Single Barrel Rye T8KE Private Selection 113.6 Proof",
+     "vendor": "Knob Creek",
+     "productType": "Rye",
+     "tags": [],
+     "minPrice": 79.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/bf4a7604-6a59-1423-fa2c-b78305835c10.jpg?v=1795966513",
+     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
+     "pageUrl": "https://sharedpour.com/products/knob-creek-bourbon-rye-barrel-11292",
+     "cartUrl": "https://sharedpour.com/cart/50125115261083:1",
+     "listedAt": "2026-12-03T19:30:48Z",
+     "updatedAt": "2026-12-04T18:38:35Z",
+     "firstSeen": "2026-12-04T12:37:59.092Z"
     },
     "knob-creek-rye-barrel-11291": {
      "handle": "knob-creek-rye-barrel-11291",
@@ -3706,39 +3658,7 @@
      "pageUrl": "https://sharedpour.com/products/knob-creek-rye-barrel-11291",
      "cartUrl": "https://sharedpour.com/cart/50125109526683:1",
      "listedAt": "2026-12-03T19:30:47Z",
-     "updatedAt": "2026-12-03T19:30:47Z",
-     "firstSeen": "2026-12-03T19:32:20.851Z"
-    },
-    "knob-creek-bourbon-barrel-23179": {
-     "handle": "knob-creek-bourbon-barrel-23179",
-     "title": "Knob Creek Cask Strength Single Barrel Bourbon T8KE Private Selection 122.1 Proof",
-     "vendor": "Knob Creek",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 79.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/59cef861-70f4-2d52-c75f-d8be0306e4f7.jpg?v=1795958251",
-     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
-     "pageUrl": "https://sharedpour.com/products/knob-creek-bourbon-barrel-23179",
-     "cartUrl": "https://sharedpour.com/cart/50125102842011:1",
-     "listedAt": "2026-12-03T19:31:32Z",
-     "updatedAt": "2026-12-03T19:31:32Z",
-     "firstSeen": "2026-12-03T19:32:20.851Z"
-    },
-    "reveries-raven-vi-121-40-proof": {
-     "handle": "reveries-raven-vi-121-40-proof",
-     "title": "THE REVERIES \"RAVEN\" Rare Release Batch VI Barrel Strength Bourbon (Fall 2026 Release)",
-     "vendor": "The Reveries",
-     "productType": "Bourbon",
-     "tags": [],
-     "minPrice": 159.99,
-     "available": false,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/73fab36e-b78e-0c37-93f4-d26cdb5beba6.jpg?v=1794666787",
-     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
-     "pageUrl": "https://sharedpour.com/products/reveries-raven-vi-121-40-proof",
-     "cartUrl": "https://sharedpour.com/cart/50086056132763:1",
-     "listedAt": "2026-12-03T19:31:19Z",
-     "updatedAt": "2026-12-03T19:32:25Z",
+     "updatedAt": "2026-12-04T18:38:36Z",
      "firstSeen": "2026-12-03T19:32:20.851Z"
     },
     "augusta-b13-25-3595": {
@@ -3754,24 +3674,8 @@
      "pageUrl": "https://sharedpour.com/products/augusta-b13-25-3595",
      "cartUrl": "https://sharedpour.com/cart/49995749261467:1",
      "listedAt": "2026-11-19T12:29:11Z",
-     "updatedAt": "2026-11-30T18:16:08Z",
+     "updatedAt": "2026-12-04T18:16:06Z",
      "firstSeen": "2026-11-20T15:26:53.737Z"
-    },
-    "old-t8ke-n-bones-s1377": {
-     "handle": "old-t8ke-n-bones-s1377",
-     "title": "T8KE x Backbone Bourbon Company Old T8KE’N Bones 10 Year TN Rye S1377 -- 126.8 prf",
-     "vendor": "Backbone Bourbon Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/3d38af4d-a5e2-740a-077e-8103a59225f6.jpg?v=1793541422",
-     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
-     "pageUrl": "https://sharedpour.com/products/old-t8ke-n-bones-s1377",
-     "cartUrl": "https://sharedpour.com/cart/49781838905499:1",
-     "listedAt": "2026-11-06T14:09:53Z",
-     "updatedAt": "2026-12-01T21:08:42Z",
-     "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "old-dragon-bones-s1131-s1133-s1134-blend": {
      "handle": "old-dragon-bones-s1131-s1133-s1134-blend",
@@ -3786,7 +3690,7 @@
      "pageUrl": "https://sharedpour.com/products/old-dragon-bones-s1131-s1133-s1134-blend",
      "cartUrl": "https://sharedpour.com/cart/49781812560027:1",
      "listedAt": "2026-11-06T14:09:53Z",
-     "updatedAt": "2026-12-03T05:46:22Z",
+     "updatedAt": "2026-12-04T19:04:41Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "old-t8ke-n-bones-s1371": {
@@ -3802,7 +3706,7 @@
      "pageUrl": "https://sharedpour.com/products/old-t8ke-n-bones-s1371",
      "cartUrl": "https://sharedpour.com/cart/49781798011035:1",
      "listedAt": "2026-11-06T14:09:50Z",
-     "updatedAt": "2026-12-01T21:08:47Z",
+     "updatedAt": "2026-12-04T16:12:02Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "blue-note-bourbon-26741-t8ke": {
@@ -3850,7 +3754,7 @@
      "pageUrl": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-910-52-33",
      "cartUrl": "https://sharedpour.com/cart/49698205597851:1",
      "listedAt": "2026-11-12T13:55:15Z",
-     "updatedAt": "2026-12-01T18:36:36Z",
+     "updatedAt": "2026-12-03T20:48:16Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "westward-whiskey-single-barrel-t8ke-17180-64-7": {
@@ -3866,7 +3770,7 @@
      "pageUrl": "https://sharedpour.com/products/westward-whiskey-single-barrel-t8ke-17180-64-7",
      "cartUrl": "https://sharedpour.com/cart/49698203828379:1",
      "listedAt": "2026-11-12T13:55:14Z",
-     "updatedAt": "2026-12-02T04:26:13Z",
+     "updatedAt": "2026-12-04T16:10:25Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "1792-single-barrel-t8ke-selection": {
@@ -3882,39 +3786,7 @@
      "pageUrl": "https://sharedpour.com/products/1792-single-barrel-t8ke-selection",
      "cartUrl": "https://sharedpour.com/cart/49692148990107:1",
      "listedAt": "2026-12-02T19:03:44Z",
-     "updatedAt": "2026-12-03T02:34:06Z",
-     "firstSeen": "2026-12-02T20:13:36.569Z"
-    },
-    "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select": {
-     "handle": "louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "title": "Louisville Rickhouse x T8KE 8 Year Double Oaked Single Barrel Bourbon 132.22 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 99.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/88e84313-859e-bdf8-dd37-10aa303d1844.jpg?v=1791118799",
-     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
-     "pageUrl": "https://sharedpour.com/products/louisville-rickhouse-x-t8ke-8-year-double-oaked-single-barrel-bourbon-132-22-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556212121755:1",
-     "listedAt": "2026-12-02T18:58:06Z",
-     "updatedAt": "2026-12-03T04:46:00Z",
-     "firstSeen": "2026-12-02T20:13:36.569Z"
-    },
-    "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select": {
-     "handle": "nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "title": "Nashville Barrel Company x T8KE 35 Year Canadian Whiskey 156.48 Proof Single Barrel Select",
-     "vendor": "Nashville Barrel Company",
-     "productType": "Whiskey",
-     "tags": [],
-     "minPrice": 199.99,
-     "available": true,
-     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/30d2382f-edd9-6449-c7a7-4302d5c403ec.jpg?v=1791118872",
-     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
-     "pageUrl": "https://sharedpour.com/products/nashville-barrel-company-x-t8ke-35-year-canadian-whiskey-156-48-proof-single-barrel-select",
-     "cartUrl": "https://sharedpour.com/cart/49556194525339:1",
-     "listedAt": "2026-12-02T18:52:21Z",
-     "updatedAt": "2026-12-03T04:45:56Z",
+     "updatedAt": "2026-12-04T05:25:55Z",
      "firstSeen": "2026-12-02T20:13:36.569Z"
     },
     "old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof": {
@@ -3930,7 +3802,7 @@
      "pageUrl": "https://sharedpour.com/products/old-forester-barrel-strength-single-barrel-bourbon-endalz-t8ke-135-1-proof",
      "cartUrl": "https://sharedpour.com/cart/49496609226907:1",
      "listedAt": "2026-12-02T19:00:44Z",
-     "updatedAt": "2026-12-03T20:20:32Z",
+     "updatedAt": "2026-12-04T19:05:26Z",
      "firstSeen": "2026-12-03T18:51:28.246Z"
     },
     "new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon": {
@@ -3946,8 +3818,24 @@
      "pageUrl": "https://sharedpour.com/products/new-louisville-barrel-house-x-t8ke-8-year-honey-finished-bourbon",
      "cartUrl": "https://sharedpour.com/cart/49400064540827:1",
      "listedAt": "2026-09-17T10:04:05Z",
-     "updatedAt": "2026-12-02T15:23:12Z",
+     "updatedAt": "2026-12-04T18:31:47Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
+    },
+    "the-reveries-27764-shudder-122-30-pf": {
+     "handle": "the-reveries-27764-shudder-122-30-pf",
+     "title": "THE REVERIES 8 Year Kentucky Single Barrel #27764 \"SHUDDER\" 122.30° pf",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/SkeletalLightningBoltonBlack.png?v=1791842609",
+     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-27764-shudder-122-30-pf",
+     "cartUrl": "https://sharedpour.com/cart/49366115418267:1",
+     "listedAt": "2026-12-04T20:15:19Z",
+     "updatedAt": "2026-12-04T20:28:41Z",
+     "firstSeen": "2026-12-04T20:19:07.965Z"
     },
     "cinco-sentidos-chino-con-alto": {
      "handle": "cinco-sentidos-chino-con-alto",
@@ -3964,6 +3852,22 @@
      "listedAt": "2026-09-11T12:34:22Z",
      "updatedAt": "2026-12-03T10:31:46Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
+    },
+    "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select": {
+     "handle": "the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "title": "THE REVERIES: 8 Year Single Barrel Barrel Proof Selection \"EndAlz\" ENDALZ Single Barrel Select",
+     "vendor": "The Reveries",
+     "productType": "Bourbon",
+     "tags": [],
+     "minPrice": 89.99,
+     "available": true,
+     "image": "https://cdn.shopify.com/s/files/1/0453/4363/7659/files/ENDALZEndalz_1.png?v=1784725042",
+     "url": "https://t8ke.com/private-selections/purchase-t8ke-releases/",
+     "pageUrl": "https://sharedpour.com/products/the-reveries-8-year-single-barrel-barrel-proof-selection-endalz-endalz-single-barrel-select",
+     "cartUrl": "https://sharedpour.com/cart/49060080025755:1",
+     "listedAt": "2026-12-04T20:07:36Z",
+     "updatedAt": "2026-12-04T20:28:48Z",
+     "firstSeen": "2026-12-04T20:08:15.174Z"
     },
     "scotch-malt-whisky-society-44-196-properly-nutty-t8ke-x-smws-exclusive-single-cask-18-year-speyside": {
      "handle": "scotch-malt-whisky-society-44-196-properly-nutty-t8ke-x-smws-exclusive-single-cask-18-year-speyside",
@@ -3994,7 +3898,7 @@
      "pageUrl": "https://sharedpour.com/products/pm-spirits-project-t8ke-armagnac-bourbon-concierge-105-8-prf",
      "cartUrl": "https://sharedpour.com/cart/47958943432859:1",
      "listedAt": "2026-02-16T16:17:41Z",
-     "updatedAt": "2026-12-02T20:32:06Z",
+     "updatedAt": "2026-12-04T19:51:29Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "aged-ore-4-bottle-caddy-t8ke-limited-release-branded-edition-v-2": {
@@ -4026,7 +3930,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-project-x-sa-cask-finish",
      "cartUrl": "https://sharedpour.com/cart/47434704650395:1",
      "listedAt": "2025-10-31T21:44:05Z",
-     "updatedAt": "2026-12-03T11:30:31Z",
+     "updatedAt": "2026-12-04T18:11:06Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     },
     "agave-spirits-neta-barril-by-nicolas-garcia-vasquez-and-miguel-garcia-ortiz": {
@@ -4058,7 +3962,7 @@
      "pageUrl": "https://sharedpour.com/products/penelope-bourbon-f-ck-cancer-limited-edition-cask-strength-2025-release-fall-2025-release",
      "cartUrl": "https://sharedpour.com/cart/47056504979611:1",
      "listedAt": "2025-08-24T23:27:33Z",
-     "updatedAt": "2026-12-03T12:30:16Z",
+     "updatedAt": "2026-12-04T18:10:57Z",
      "firstSeen": "2026-11-13T03:11:39.525Z"
     }
    },
@@ -4069,8 +3973,8 @@
     "type": "collection",
     "id": "291731079323"
    },
-   "embedDiscoveredAt": "2026-12-03T19:50:23.868Z",
-   "countBaseline": 25,
+   "embedDiscoveredAt": "2026-12-04T20:23:33.515Z",
+   "countBaseline": 23,
    "driftStreak": 0,
    "driftAlertSent": false,
    "driftAlertAt": null,
@@ -4079,9 +3983,9 @@
    "cooldownLevel": 0,
    "cooldownUntil": null,
    "errorStreakSince": null,
-   "lastSuccessAt": "2026-12-03T20:33:54.159Z",
+   "lastSuccessAt": "2026-12-04T20:32:10.099Z",
    "lastSelfHealedPingAt": null,
-   "lastAlertAt": "2026-12-03T19:32:20.851Z"
+   "lastAlertAt": "2026-12-04T20:19:07.966Z"
   }
  }
 }
