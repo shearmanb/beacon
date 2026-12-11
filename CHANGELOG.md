@@ -14,6 +14,19 @@ title, one sentence saying what changed and why, then short bullets. One fact
 per bullet; name the file or setting it lives in. Entries below the
 "Older entries" line keep their original single-paragraph form.
 
+## 2026-12-11 — The drift guard hid a new bottle (Bourbon Concierge)
+
+A new Reveries bundle on Bourbon Concierge produced a "Store Changed — yield dropped to 1 (normally ~8)" page and no product alert: the structure-drift guard read the first bottle of a new wave as a broken parser and threw the whole check away, the new bottle included.
+
+- What happened: the `/collections/reveries` feed had been empty since 2026-11-23 (3,650+ empty checks), with the last wave's 8 sold-out bottles preserved and `countBaseline` held at 8. On 2026-12-11 the feed returned 1 product. 1 ≤ 25% of 8, so `assessYield` called it drift and `runSiteCheck` returned before the diff ran.
+- It would have stayed blind: a drifting site held its baseline forever, so every later bottle was hidden too until the collection reached 3 products, with a daily "parser likely broken" reminder.
+- Fix 1 (`packages/core/src/pipeline.ts`): a drift verdict no longer skips the diff. The rows that came back are filtered, diffed and stored on top of the preserved roster, so a never-seen product (or a restock) always alerts. The guard now only protects what it exists for: products that went missing are kept.
+- Fix 2 (`packages/core/src/drift_guard.ts`, `empty_guard.ts`): the baseline carries `countBaselineAt`, stamped on every non-suspect yield and carried un-refreshed through empty and drift checks. A baseline older than 48 h (`BASELINE_MAX_AGE_MS`) is dropped, so a shop that emptied between waves, or a catalog that really shrank, re-baselines instead of nagging daily.
+- State written before this change has no stamp and reads as stale, so each site re-baselines on its first check after deploy. For Bourbon Concierge that check is a normal diff against the live roster.
+- The alert text no longer says "parser likely broken"; it names both causes and the 48 h limit.
+- Not verified: the store is not reachable from a cloud session, so that the one product in the feed is the bundle is inferred from the timing and the yield, not read off the feed.
+- Tests: 488 → 494.
+
 ## 2026-11-27 — "Add to Cart" link on Discord product alerts
 
 Product alerts for a buyable bottle on a Shopify store now carry a 🛒 Add to Cart button, so the click lands on checkout with the bottle in the cart instead of on the product page.

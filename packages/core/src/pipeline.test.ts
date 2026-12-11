@@ -126,6 +126,70 @@ describe("runSiteCheck", () => {
     expect(result.state.countBaseline).toBe(40);
   });
 
+  it("an empty spell carries the baseline's stamp without refreshing it", async () => {
+    const at = "2026-06-21T00:00:00.000Z";
+    const result = await runSiteCheck(
+      site(),
+      { lastChecked: "2026-06-22T00:00:00Z", products: { a: prod("a", true) }, countBaseline: 40, countBaselineAt: at },
+      stub({ kind: "products", products: [], pageCount: 1 }),
+    );
+    expect(result.state.countBaselineAt).toBe(at);
+  });
+
+  it("drift guard still alerts a never-seen product and keeps the ones that went missing", async () => {
+    const old: Record<string, NormalizedProduct> = {};
+    for (let i = 0; i < 10; i++) old[`old${i}`] = prod(`old${i}`, false);
+    const prev: SiteState = {
+      lastChecked: "2026-06-22T00:00:00Z",
+      products: old,
+      countBaseline: 10,
+      countBaselineAt: new Date().toISOString(),
+      driftStreak: 1,
+    };
+    const result = await runSiteCheck(
+      site(),
+      prev,
+      stub({ kind: "products", products: [prod("brand-new", true), prod("old3", true)], pageCount: 1 }),
+    );
+    // Yield 2 vs baseline 10 is "drift" — and still the new bottle + the restock page.
+    expect(result.alerts.map((a) => `${a.type}:${a.product.handle ?? ""}`)).toEqual([
+      "new_product:brand-new",
+      "restock:old3",
+      "site_changed:",
+    ]);
+    expect(Object.keys(result.state.products!)).toHaveLength(11); // 10 kept + 1 new
+    expect(result.state.products!["brand-new"]!.available).toBe(true);
+    expect(result.state.products!["old3"]!.available).toBe(true);
+    expect(result.state.countBaseline).toBe(10);
+    // Stored now, so the next check does not alert it a second time.
+    const again = await runSiteCheck(
+      site(),
+      result.state,
+      stub({ kind: "products", products: [prod("brand-new", true), prod("old3", true)], pageCount: 1 }),
+    );
+    expect(again.alerts).toEqual([]);
+  });
+
+  it("a new wave after a long empty spell is a normal diff, not drift", async () => {
+    const old: Record<string, NormalizedProduct> = {};
+    for (let i = 0; i < 8; i++) old[`old${i}`] = prod(`old${i}`, false);
+    const result = await runSiteCheck(
+      site(),
+      {
+        lastChecked: "2026-06-22T00:00:00Z",
+        products: old,
+        countBaseline: 8,
+        countBaselineAt: new Date(Date.now() - 30 * 24 * 3_600_000).toISOString(),
+        emptyStreak: 3650,
+        emptyAlertSent: true,
+      },
+      stub({ kind: "products", products: [prod("raven-vi-bundle", true)], pageCount: 1 }),
+    );
+    expect(result.alerts.map((a) => a.type)).toEqual(["new_product"]);
+    expect(Object.keys(result.state.products!)).toEqual(["raven-vi-bundle"]);
+    expect(result.state.countBaseline).toBe(1);
+  });
+
   it("fires site_reset on an open -> blocked signal transition", async () => {
     const result = await runSiteCheck(
       site(),

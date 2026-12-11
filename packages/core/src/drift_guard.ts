@@ -13,6 +13,15 @@
 // legitimate wave selling down is gradual and recovers the baseline; a broken
 // parser stays pinned low. Thresholds are constants here — promote to per-source
 // config if a real site needs tuning.
+//
+// Two limits keep the guard from hiding a real drop (2026-12-11, a new bottle
+// on a shop that had sat empty for weeks was read as "parser broken"):
+//  - It only protects products that went MISSING. The pipeline still diffs the
+//    rows that did come back, so a product never seen before always alerts.
+//  - A baseline is evidence only while it is recent. One not confirmed by a
+//    healthy yield for BASELINE_MAX_AGE_MS is dropped: a shop that emptied
+//    between waves, or a catalog that really shrank, re-baselines instead of
+//    staying "drifted" forever.
 
 import type { Alert, NormalizedProduct } from "@beacon/shared";
 import { sourceUrl, type SiteDefinition } from "./schema.js";
@@ -24,9 +33,12 @@ const RECOVER_FRAC = 0.5; // streak resets once yield climbs back ≥ 50% of bas
 const DRIFT_THRESHOLD = 2; // consecutive suspect checks before alerting
 const BASELINE_DECAY = 0.98; // slow decay so a permanently-smaller catalog re-baselines
 const REALERT_MS = 24 * 3_600_000;
+const BASELINE_MAX_AGE_MS = 48 * 3_600_000; // a baseline older than this proves nothing
 
 export interface YieldTracking {
   countBaseline: number;
+  /** When a healthy (non-suspect) yield last backed the baseline. */
+  countBaselineAt: string | null;
   driftStreak: number;
   driftAlertSent: boolean;
   driftAlertAt: string | null;
@@ -48,7 +60,11 @@ export interface AssessYieldArgs {
 }
 
 export function assessYield({ site, prev, prevProducts, rawCount }: AssessYieldArgs): YieldAssessment {
-  const prevBaseline = (prev?.countBaseline as number | undefined) ?? 0;
+  const baselineAt = (prev?.countBaselineAt as string | undefined) ?? null;
+  const baselineAgeMs = baselineAt ? Date.now() - new Date(baselineAt).getTime() : Infinity;
+  // Stale (or never stamped — state from before this field): start over.
+  const prevBaseline =
+    baselineAgeMs <= BASELINE_MAX_AGE_MS ? ((prev?.countBaseline as number | undefined) ?? 0) : 0;
   const prevStreak = (prev?.driftStreak as number | undefined) ?? 0;
   const prevAlertSent = prev?.driftAlertSent === true;
   const prevAlertAt = (prev?.driftAlertAt as string | undefined) ?? null;
@@ -64,6 +80,7 @@ export function assessYield({ site, prev, prevProducts, rawCount }: AssessYieldA
       drift: null,
       tracking: {
         countBaseline,
+        countBaselineAt: new Date().toISOString(),
         driftStreak: recovered ? 0 : prevStreak,
         driftAlertSent: false,
         driftAlertAt: null,
@@ -83,6 +100,7 @@ export function assessYield({ site, prev, prevProducts, rawCount }: AssessYieldA
 
   const tracking: YieldTracking = {
     countBaseline: prevBaseline, // hold the baseline; don't let the drop redefine "normal"
+    countBaselineAt: baselineAt, // …but not forever: it ages out (BASELINE_MAX_AGE_MS)
     driftStreak,
     driftAlertSent: prevAlertSent || fire,
     driftAlertAt: fire ? new Date().toISOString() : prevAlertAt,
@@ -98,8 +116,9 @@ export function assessYield({ site, prev, prevProducts, rawCount }: AssessYieldA
             available: false,
             note:
               `Yield dropped to ${rawCount} (normally ~${prevBaseline}) for ${driftStreak} checks — ` +
-              `the page template or API shape may have changed (parser likely broken). ` +
-              `Previous products are preserved; verify the source.` +
+              `the store trimmed its catalog, or the page template / API shape changed. ` +
+              `Products that went missing are kept and anything new still alerts; ` +
+              `if this is still the yield in 48 h it becomes the new normal. Verify the source.` +
               (dueForRealert ? " (daily reminder)" : ""),
           },
         },

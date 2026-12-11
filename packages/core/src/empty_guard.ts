@@ -84,7 +84,11 @@ export function emptyFetchGuard({
       productCount: prevCount,
       products: prevProducts,
       // The drift guard's healthy-yield memory: an empty spell must not erase it.
+      // …for a while. The stamp is carried un-refreshed, so a long empty spell
+      // (a shop between waves) ages the baseline out and the next wave, however
+      // small, is not read as drift.
       countBaseline: prev?.countBaseline ?? null,
+      countBaselineAt: prev?.countBaselineAt ?? null,
       emptyStreak,
       emptyAlertSent: alreadySent || alertNow,
       emptyAlertCount: alertNow ? alertsSent + 1 : alertsSent,

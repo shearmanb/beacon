@@ -77,11 +77,9 @@ export async function runSiteCheck(
   }
 
   // Structure-drift guard (3a): a non-zero but anomalously small yield against a
-  // healthy baseline likely means a broken parser. Preserve products + ping,
-  // rather than wiping state and flooding on recovery. Returns null on healthy
+  // healthy baseline may mean a broken parser. It returns null on healthy
   // yields, along with the baseline bookkeeping to carry forward.
   const yieldEval = assessYield({ site, prev, prevProducts, rawCount: result.products.length });
-  if (yieldEval.drift) return { ...yieldEval.drift, state: { ...yieldEval.drift.state, ...channel } };
 
   const filtered = applyFilters(result.products, site.filters);
   const productMap = toProductMap(filtered);
@@ -90,6 +88,18 @@ export async function runSiteCheck(
     onRestock: site.alerts.onRestock,
     onSoldOut: site.alerts.onSoldOut,
   });
+
+  // Drift: keep the products that went missing (no wipe, no flood on recovery),
+  // but the rows that DID come back are still diffed and stored. A small roster
+  // is exactly what a new wave on a quiet shop looks like, so a bottle never
+  // seen before must alert whatever the guard thinks of the yield.
+  if (yieldEval.drift) {
+    const products = { ...prevProducts, ...forStorage(productMap) };
+    return {
+      state: { ...yieldEval.drift.state, products, productCount: Object.keys(products).length, ...channel },
+      alerts: [...alerts, ...yieldEval.drift.alerts],
+    };
+  }
 
   return {
     state: {
