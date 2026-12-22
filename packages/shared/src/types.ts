@@ -70,6 +70,10 @@ export interface AlertProduct {
   details?: string | null;
   pageUrl?: string | null;
   cartUrl?: string | null;
+  /** The shop page the operator wants to land on when another site sells this
+   *  same listing (t8ke.com's purchase page for a SharedPour bottle). Set at
+   *  send time by run.ts; becomes the alert's main link. */
+  frontUrl?: string | null;
   note?: string;
   listedAt?: string | null;
   updatedAt?: string | null;

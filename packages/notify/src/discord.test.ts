@@ -50,6 +50,21 @@ describe("buildDiscordPayload", () => {
     expect(payload.components[0].components.map((c: { label: string }) => c.label)).toEqual(["View Product", "🛒 Add to Cart", "📖 Registry"]);
   });
 
+  it("makes the preferred shop page the main link and keeps the store's own page beside it", () => {
+    const t8ke = "https://t8ke.com/private-selections/purchase-t8ke-releases/";
+    const own = "https://sharedpour.com/products/x";
+    const labels = (product: { url: string; pageUrl?: string }) => {
+      const p = JSON.parse(buildDiscordPayload("S", { type: "new_product", product: { title: "X", available: true, frontUrl: t8ke, ...product } }));
+      expect(p.embeds[0].url).toBe(t8ke);
+      expect(p.embeds[0].description).toContain(`[🔗 View on t8ke.com](${t8ke}) · [View on sharedpour.com](${own})`);
+      return p.components[0].components.map((c: { label: string; url: string }) => [c.label, c.url]);
+    };
+    const want = [["View on t8ke.com", t8ke], ["View on sharedpour.com", own]];
+    expect(labels({ url: own })).toEqual(want);
+    expect(labels({ url: "https://sharedpour.com", pageUrl: own })).toEqual(want);
+    expect(labels({ url: t8ke, pageUrl: own })).toEqual(want);
+  });
+
   it("shows a digest's bottle list, with no made-up price or stock state", () => {
     const embed = JSON.parse(
       buildDiscordPayload("S", { type: "new_product", product: { title: "9 changes at S", url: "https://s.com", note: "• [NEW] [A](https://s.com/a)" } }),

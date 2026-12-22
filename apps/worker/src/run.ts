@@ -101,6 +101,15 @@ const DIGEST_LINK_CHARS = 3_200;
 const DIGEST_MAX_CHARS = 3_700;
 const PRODUCT_ALERT_TYPES = new Set(["new_product", "restock", "sold_out"]);
 
+/** The checker whose shop page alerts should link to whenever it carries the
+ *  bottle. t8ke.com sells SharedPour listings through a Buy Button, so other
+ *  checkers on that store usually see the bottle first (operator ask 2026-12-22). */
+const PREFERRED_FRONT_ID = "t8ke_releases";
+/** A roster not refreshed within this is frozen (standing rule 1): don't link by it. */
+const PREFERRED_FRONT_MAX_AGE_MS = 24 * 3_600_000;
+/** Most an alert waits for that shop's list. */
+const PREFERRED_FRONT_READ_MS = 6_000;
+
 // Site IDs we've already alerted about a config/adapter problem this process, so
 // the warning fires once per start instead of every ~60s loop.
 const warnedConfigSiteIds = new Set<string>();
@@ -767,14 +776,69 @@ async function maybeAutoRedeploy(
   }
 }
 
+/** Point every product alert whose bottle is on the preferred checker's roster
+ *  at that shop's page. Rosters are saved before dispatch, so a bottle both
+ *  checkers saw this pass already has it; when only the other checker ran, the
+ *  preferred shop is read once, now, so both links land in one alert. Membership is read, never guessed
+ *  from the title: 16 of 62 "T8KE" SharedPour listings were not on t8ke.com. */
+async function withPreferredFront(
+  store: RunContext["store"],
+  results: CheckedSite[],
+  deps: AdapterDeps | undefined,
+  log: (msg: string) => void,
+): Promise<CheckedSite[]> {
+  const front = (await store.sites.get(PREFERRED_FRONT_ID))?.definition;
+  if (!front || !front.enabled) return results;
+  const state = await store.state.load(front.id);
+  const shop = storeOf(front);
+  const frontUrl = (front.source as { productUrl?: string }).productUrl;
+  if (!shop || !frontUrl) return results;
+
+  const okAt = Date.parse(String(state?.lastSuccessAt ?? ""));
+  const roster = new Set(Date.now() - okAt < PREFERRED_FRONT_MAX_AGE_MS ? Object.keys((state?.products ?? {}) as object) : []);
+  const unlisted = results.some(
+    (r) =>
+      storeOf(r.def) === shop &&
+      r.outcome.events.some((ev) => (ev.type === "new_product" || ev.type === "restock") && ev.product.handle && !roster.has(ev.product.handle)),
+  );
+  const cooling = Date.parse(String(state?.cooldownUntil ?? "")) > Date.now();
+  if (unlisted && !cooling && !results.some((r) => r.def.id === front.id)) {
+    // Read-only: nothing is saved, so the checker's own next check still diffs
+    // (and records) the bottle; dedupe then drops that repeat.
+    try {
+      const signal = AbortSignal.timeout(PREFERRED_FRONT_READ_MS);
+      const live = await getAdapter(front.source.kind).fetch(front, (state ?? {}) as never, { ...deps, signal } as AdapterDeps);
+      if (live.kind === "products") for (const p of live.products) roster.add(p.handle);
+    } catch (err) {
+      log(`  Preferred-shop read failed (alert goes out without its link): ${(err as Error).message}`);
+    }
+  }
+  return results.map((r) => {
+    if (storeOf(r.def) !== shop) return r;
+    const events = r.outcome.events.map((ev) =>
+      PRODUCT_ALERT_TYPES.has(ev.type) && ev.product.handle && roster.has(ev.product.handle)
+        ? { ...ev, product: { ...ev.product, frontUrl } }
+        : ev,
+    );
+    return { ...r, outcome: { ...r.outcome, events } };
+  });
+}
+
 async function dispatchPass(
   ctx: RunContext,
-  results: CheckedSite[],
+  checked: CheckedSite[],
   shadows: Set<string>,
   deps: AdapterDeps | undefined,
   failed: OutboxEntry[],
 ): Promise<void> {
   const { store, channel, dryRun, log = () => {} } = ctx;
+  // A nicer link must never cost an alert.
+  const results = dryRun
+    ? checked
+    : await withPreferredFront(store, checked, deps, log).catch((err: Error) => {
+        log(`Preferred-shop link error (continuing): ${err.message}`);
+        return checked;
+      });
   if (dryRun) {
     // In dry-run, still surface what WOULD have been sent (parity with the old
     // inline logging), but persist/send nothing.
@@ -965,7 +1029,10 @@ async function dispatchPass(
         // Only a DIFFERENT checker's sighting counts as a duplicate: the same
         // checker can only repeat a transition after the opposite one (a
         // sell-out it may not even alert on), so its repeat is a real event.
-        if (seen && seen.siteId !== def.id && Date.now() - seen.at < CROSS_SITE_DEDUPE_MS) {
+        // Nor is the first alert that can link to the preferred shop, when the
+        // one already sent went out before the bottle was listed there.
+        const addsFront = !!ev.product.frontUrl && ev.type !== "sold_out" && !seen?.front;
+        if (seen && seen.siteId !== def.id && !addsFront && Date.now() - seen.at < CROSS_SITE_DEDUPE_MS) {
           log(`     (duplicate of an alert already sent for this store — not re-paged)`);
           continue;
         }
@@ -1042,16 +1109,17 @@ function recordDedupe(keys: Record<string, string>, def: SiteDefinition, ev: Ale
   if (!key) return false;
   const prefix = key.slice(0, key.lastIndexOf("|") + 1);
   for (const k of Object.keys(keys)) if (k.startsWith(prefix) && k !== key) delete keys[k];
-  keys[key] = `${new Date().toISOString()}|${def.id}`;
+  keys[key] = `${new Date().toISOString()}|${def.id}${ev.product.frontUrl ? "|front" : ""}`;
   return true;
 }
 
-/** Entry format `<iso>|<siteId>`; legacy entries are a bare ISO string. */
-function parseDedupeEntry(v: string | undefined): { at: number; siteId: string | null } | null {
+/** Entry format `<iso>|<siteId>[|front]` (front = it linked to the preferred
+ *  shop); legacy entries are a bare ISO string. */
+function parseDedupeEntry(v: string | undefined): { at: number; siteId: string | null; front: boolean } | null {
   if (!v) return null;
-  const bar = v.indexOf("|");
-  const at = Date.parse(bar < 0 ? v : v.slice(0, bar));
-  return Number.isFinite(at) ? { at, siteId: bar < 0 ? null : v.slice(bar + 1) } : null;
+  const [iso, siteId, front] = v.split("|");
+  const at = Date.parse(iso!);
+  return Number.isFinite(at) ? { at, siteId: siteId ?? null, front: front === "front" } : null;
 }
 
 async function loadDedupeKeys(store: BeaconStore): Promise<Record<string, string>> {

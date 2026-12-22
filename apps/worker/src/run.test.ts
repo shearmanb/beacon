@@ -537,6 +537,82 @@ describe("runOnce", () => {
     expect(sent.filter((s) => s.alert.type === "new_product")).toHaveLength(1);
   });
 
+  describe("t8ke.com as the preferred shop page", () => {
+    const T8KE = "https://t8ke.com/private-selections/purchase-t8ke-releases/";
+    let onT8ke: ReturnType<typeof shopifyProduct>[];
+    const recheck = async (...ids: string[]) => {
+      for (const id of ids) await store.state.save(id, { ...(await store.state.load(id))!, lastChecked: null });
+      await runOnce(ctx());
+    };
+    const pages = () => sent.filter((s) => s.alert.type === "new_product");
+
+    beforeEach(async () => {
+      onT8ke = [shopifyProduct("a", true)];
+      const domain = "shared-pour.myshopify.com";
+      respond = (req, res) => {
+        if (req.method !== "POST") return defaultRespond(req, res);
+        const nodes = onT8ke.map((p) => ({ title: p.title, handle: p.handle, availableForSale: true, onlineStoreUrl: `https://sharedpour.com/products/${p.handle}` }));
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ data: { node: { products: { nodes } }, collection: { products: { nodes } } } }));
+      };
+      const s1 = (await store.sites.get("s1"))!.definition;
+      await store.sites.upsert({ ...s1, source: { ...s1.source, storefrontFallback: { domain, accessTokenRef: "t" } } });
+      await store.secrets.set("t", "tok");
+      await store.sites.upsert({
+        id: "t8ke_releases",
+        name: "T8KE Releases",
+        intervalMinutes: 20,
+        source: { kind: "shopify_graphql", domain, accessTokenRef: "t", collectionId: "1", productUrl: T8KE, endpoint: `${base}/api/graphql` },
+      });
+      await runOnce(ctx()); // baseline both
+    });
+
+    it("links to t8ke.com, in one alert, when both sites list the bottle", async () => {
+      products = [...products, shopifyProduct("newbottle", true)];
+      onT8ke = [...onT8ke, shopifyProduct("newbottle", true)];
+      await recheck("s1", "t8ke_releases");
+      expect(pages()).toHaveLength(1);
+      expect(pages()[0]!.alert.product.frontUrl).toBe(T8KE);
+    });
+
+    it("reads t8ke.com on the spot when only SharedPour was due, and still sends one alert", async () => {
+      products = [...products, shopifyProduct("newbottle", true)];
+      onT8ke = [...onT8ke, shopifyProduct("newbottle", true)];
+      await recheck("s1");
+      expect(pages().map((p) => p.alert.product.frontUrl)).toEqual([T8KE]);
+      await recheck("t8ke_releases"); // its own sighting is now a duplicate
+      expect(pages()).toHaveLength(1);
+    });
+
+    it("still alerts from SharedPour when t8ke.com can't be read", async () => {
+      products = [...products, shopifyProduct("newbottle", true)];
+      const prev = respond;
+      respond = (req, res) => {
+        if (req.method !== "POST") return prev(req, res);
+        res.writeHead(500);
+        res.end();
+      };
+      await recheck("s1");
+      expect(pages().map((p) => p.alert.product.frontUrl)).toEqual([undefined]);
+    });
+
+    it("alerts at once from SharedPour, then once more when t8ke.com lists it", async () => {
+      products = [...products, shopifyProduct("newbottle", true)];
+      await recheck("s1");
+      expect(pages().map((p) => p.alert.product.frontUrl)).toEqual([undefined]);
+      onT8ke = [...onT8ke, shopifyProduct("newbottle", true)];
+      await recheck("t8ke_releases");
+      expect(pages().map((p) => p.alert.product.frontUrl)).toEqual([undefined, T8KE]);
+    });
+
+    it("leaves a SharedPour-only bottle on its own link, whatever its title says", async () => {
+      products = [...products, shopifyProduct("reveries-t8ke-reserve", true)];
+      await recheck("s1", "t8ke_releases");
+      expect(pages()).toHaveLength(1);
+      expect(pages()[0]!.alert.product.frontUrl).toBeUndefined();
+    });
+  });
+
   it("still pages a second restock after a sell-out inside the dedupe window", async () => {
     // Drop-time cart holds: restock → sold out → back again 10 min later is the
     // real buy window and must page every time, not look like a duplicate.

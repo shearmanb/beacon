@@ -102,9 +102,24 @@ export function mdLink(label: string, url: string | null | undefined): string | 
   }
 }
 
-/** The bottle's own page when the source has one, else the shop URL. */
+/** The main link: the preferred shop page, else the bottle's own page, else the shop URL. */
 export function productPageUrl(product: AlertProduct): string {
-  return product.pageUrl || product.url;
+  return product.frontUrl || product.pageUrl || product.url;
+}
+
+/** "View on t8ke.com" — names the site, for an alert that links to two. */
+function viewOn(url: string): string {
+  try {
+    return `View on ${new URL(url).hostname.replace(/^www\./, "")}`;
+  } catch {
+    return "View Product";
+  }
+}
+
+/** The bottle's own store page, when the main link went to the preferred shop page instead. */
+function storePageOf(product: AlertProduct): string | null {
+  const own = product.pageUrl || product.url;
+  return product.frontUrl && own && own !== product.frontUrl ? own : null;
 }
 
 /** Cart permalink (puts the bottle in the operator's own cart; never buys).
@@ -117,9 +132,11 @@ function cartLinkOf(alert: Alert): string | null {
 
 const registryLabel = (r: RegistryLinkRef): string => (r.exact ? "📖 Registry" : "📖 Search Registry");
 
-/** The cart + registry links as message text, for embeds and digest lines. */
+/** The second store page, cart and registry links as message text, for embeds and digest lines. */
 export function extraLinks(alert: Alert, registry?: RegistryLinkRef | null): string[] {
+  const storePage = storePageOf(alert.product);
   return [
+    storePage ? mdLink(viewOn(storePage), storePage) : null,
     mdLink("🛒 Add to Cart", cartLinkOf(alert)),
     registry ? mdLink(registryLabel(registry), registry.url) : null,
   ].filter((l): l is string => l != null);
@@ -137,7 +154,10 @@ export function buildDiscordPayload(siteName: string, alert: Alert, registry?: R
   // one (`url` can be a shared shop page, e.g. the SharedPour Channel's
   // homepage); `url` itself stays as stored — behindWall() gates by its host.
   const pageUrl = !siteLevel && product.pageUrl && product.pageUrl !== product.url ? product.pageUrl : null;
-  const primaryUrl = pageUrl ?? product.url;
+  const frontUrl = siteLevel ? null : product.frontUrl || null;
+  const storePage = siteLevel ? null : storePageOf(product);
+  const primaryUrl = frontUrl ?? pageUrl ?? product.url;
+  const primaryLabel = siteLevel ? "View Site" : frontUrl ? viewOn(frontUrl) : "View Product";
   const cartUrl = siteLevel ? null : cartLinkOf(alert);
 
   let embed: Embed;
@@ -153,7 +173,7 @@ export function buildDiscordPayload(siteName: string, alert: Alert, registry?: R
   } else {
     // The links are in the text as well as on the buttons: Discord can ignore a
     // webhook's buttons, and the product link must never depend on them.
-    const links = [mdLink("🔗 View Product", primaryUrl), ...extraLinks(alert, registry)].filter(Boolean).join(" · ");
+    const links = [mdLink(`🔗 ${primaryLabel}`, primaryUrl), ...extraLinks(alert, registry)].filter(Boolean).join(" · ");
     // A digest (many bottles in one alert) carries its list in `note` and has
     // no price or stock state of its own.
     const body = product.details ?? product.note;
@@ -203,11 +223,12 @@ export function buildDiscordPayload(siteName: string, alert: Alert, registry?: R
             {
               type: 1,
               components: [
-                { type: 2, style: 5, label: siteLevel ? "View Site" : "View Product", url: primaryUrl },
+                { type: 2, style: 5, label: primaryLabel, url: primaryUrl },
+                ...(storePage ? [{ type: 2, style: 5, label: viewOn(storePage), url: storePage }] : []),
                 ...(cartUrl ? [{ type: 2, style: 5, label: "🛒 Add to Cart", url: cartUrl }] : []),
                 ...(registry && !siteLevel ? [{ type: 2, style: 5, label: registryLabel(registry), url: registry.url }] : []),
                 // The shared shop page, when the main link went to the product's own page.
-                ...(pageUrl ? [{ type: 2, style: 5, label: "View Shop", url: product.url }] : []),
+                ...(pageUrl && !frontUrl ? [{ type: 2, style: 5, label: "View Shop", url: product.url }] : []),
               ],
             },
           ],

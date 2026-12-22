@@ -14,6 +14,18 @@ title, one sentence saying what changed and why, then short bullets. One fact
 per bullet; name the file or setting it lives in. Entries below the
 "Older entries" line keep their original single-paragraph form.
 
+## 2026-12-22 (2) — Bottles on t8ke.com link to t8ke.com
+
+Operator: bottles drop on SharedPour and t8ke.com together, but only SharedPour links arrive; wants the t8ke.com link.
+
+- Cause: t8ke.com, SharedPour and the official shop are one Shopify store, so cross-site dedupe sent only the first sighting (usually SharedPour's), and even a `t8ke_releases` alert used the SharedPour page as its main link.
+- `withPreferredFront` (`apps/worker/src/run.ts`): any product alert on that store whose handle is on the `t8ke_releases` roster gets `frontUrl` = t8ke.com's purchase page. Discord makes it the title link and first button ("View on t8ke.com"), with the SharedPour page second.
+- One alert, both links: when another checker sees a new bottle and `t8ke_releases` wasn't due, its list is read right then (≤6 s, read-only) before sending.
+- Dedupe: when the first alert went out before t8ke.com listed the bottle, the first alert that can link there is sent too, once. History: most bottles reach both within 2 min.
+- t8ke.com has no page per bottle (one Buy Button collection), so the link is the shared purchase page.
+- Membership comes from the roster, not the title: 16 of 62 SharedPour listings titled "T8KE" since 2026-11-14 were not on t8ke.com. A disabled or >24 h stale checker is ignored.
+- The cart link still opens SharedPour's checkout, the one t8ke.com's own button uses.
+
 ## 2026-12-22 — Product, cart and registry links on every Discord alert
 
 Operator asked for a Reveries Registry link and an add-to-cart link on the Discord alerts, "okay if they don't work", with the product link mattering most.
