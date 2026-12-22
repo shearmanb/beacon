@@ -25,7 +25,7 @@ describe("buildDiscordPayload", () => {
     expect(payload.components[0].components[0].label).toBe("View Product");
   });
 
-  it("adds an Add to Cart link button only for a buyable bottle that carries a cart link", () => {
+  it("adds an Add to Cart link button to every alert with a cart link, except a sell-out", () => {
     const product = { handle: "a", title: "A", url: "https://s.com/products/a", cartUrl: "https://s.com/cart/123:1" };
     const buttons = (available: boolean, type: Alert["type"] = "restock") =>
       JSON.parse(buildDiscordPayload("S", { type, product: { ...product, available } })).components[0].components;
@@ -33,9 +33,29 @@ describe("buildDiscordPayload", () => {
       { type: 2, style: 5, label: "View Product", url: "https://s.com/products/a" },
       { type: 2, style: 5, label: "🛒 Add to Cart", url: "https://s.com/cart/123:1" },
     ]);
-    // Sold out / listed-but-not-buyable: the permalink would land on an error.
     expect(buttons(false, "sold_out")).toHaveLength(1);
-    expect(buttons(false, "new_product")).toHaveLength(1);
+    // Listed but not buyable yet: a link that may not work beats no link.
+    expect(buttons(false, "new_product")).toHaveLength(2);
+  });
+
+  it("puts the product, cart and registry links in the text, product first", () => {
+    const product = { title: 'THE REVERIES "Glaze"', url: "https://s.com/products/g_(1)", cartUrl: "https://s.com/cart/1:1", available: true, details: "d".repeat(5000) };
+    const payload = JSON.parse(
+      buildDiscordPayload("S", { type: "new_product", product }, { url: "https://reveriesregistry.com/bottle.html?id=124", exact: true }),
+    );
+    expect(payload.embeds[0].description.split("\n")[1]).toBe(
+      "[🔗 View Product](https://s.com/products/g_%281%29) · [🛒 Add to Cart](https://s.com/cart/1:1) · [📖 Registry](https://reveriesregistry.com/bottle.html?id=124)",
+    );
+    expect(payload.embeds[0].description.length).toBe(4096);
+    expect(payload.components[0].components.map((c: { label: string }) => c.label)).toEqual(["View Product", "🛒 Add to Cart", "📖 Registry"]);
+  });
+
+  it("shows a digest's bottle list, with no made-up price or stock state", () => {
+    const embed = JSON.parse(
+      buildDiscordPayload("S", { type: "new_product", product: { title: "9 changes at S", url: "https://s.com", note: "• [NEW] [A](https://s.com/a)" } }),
+    ).embeds[0];
+    expect(embed.description).toContain("• [NEW] [A](https://s.com/a)");
+    expect(embed.fields).toEqual([]);
   });
 
   it("formats a site-level alert (site_reset) with the wave-reset label", () => {
@@ -66,7 +86,7 @@ describe("buildDiscordPayload", () => {
     expect(embed.url).toBe("https://sharedpour.com/products/x");
     expect(payload.components[0].components[0]).toMatchObject({ label: "View Product", url: "https://sharedpour.com/products/x" });
     expect(payload.components[0].components[1].label).toBe("View Shop");
-    expect(embed.description).toBe("**Reveries**\n\nNose: caramel\nPalate: oak");
+    expect(embed.description).toBe("**Reveries**\n[🔗 View Product](https://sharedpour.com/products/x)\n\nNose: caramel\nPalate: oak");
     expect(embed.fields).toContainEqual({ name: "Type", value: "Whiskey", inline: true });
     expect(embed.fields).toContainEqual({ name: "Tags", value: "Bourbon, Single Barrel", inline: false });
   });
@@ -119,6 +139,21 @@ describe("DiscordChannel.send", () => {
     };
     await new DiscordChannel(`${base}/webhook`).send("Site", alert);
     expect((received as { username: string }).username).toBe("Beacon");
+  });
+
+  it("asks Discord to show the buttons, and resends without them if that is refused", async () => {
+    const seen: { url: string; hasButtons: boolean }[] = [];
+    handler = (req, res, body) => {
+      const hasButtons = "components" in (JSON.parse(body) as object);
+      seen.push({ url: req.url!, hasButtons });
+      res.writeHead(hasButtons ? 400 : 204);
+      res.end();
+    };
+    await new DiscordChannel(`${base}/webhook?thread_id=5`).send("Site", alert);
+    expect(seen).toEqual([
+      { url: "/webhook?thread_id=5&with_components=true", hasButtons: true },
+      { url: "/webhook?thread_id=5", hasButtons: false },
+    ]);
   });
 
   it("retries on 429 honoring retry_after, then succeeds", async () => {

@@ -2,7 +2,7 @@ import { getStore } from "../../lib/store";
 import { ProductsTable, type ProductRow } from "../../components/ProductsTable";
 import { isReveries } from "../../lib/reveries";
 import { behindWall, rosterIsLive, walledHosts } from "../../lib/live";
-import { loadRegistry, registryRef } from "../../lib/registry";
+import { loadRegistry, registryRef } from "@beacon/shared";
 
 export const dynamic = "force-dynamic";
 

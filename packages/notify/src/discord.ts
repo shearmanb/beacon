@@ -4,7 +4,7 @@
 // socket timeout) instead of a hand-rolled https client.
 
 import { httpPost } from "@beacon/fetch";
-import { formatLag, sleep, type Alert, type AlertType } from "@beacon/shared";
+import { formatLag, registryRefForAlert, sleep, type Alert, type AlertProduct, type AlertType } from "@beacon/shared";
 import type { NotificationChannel } from "./types.js";
 
 // site_changed (purple) fires when a tracked product stays not-buyable but its
@@ -84,8 +84,49 @@ function clip(v: string, max: number): string {
   return v.length <= max ? v : `${v.slice(0, max - 1)}…`;
 }
 
+export interface RegistryLinkRef {
+  url: string;
+  exact: boolean;
+}
+
+/** `[label](url)`, or null when the URL isn't a usable http(s) one. */
+export function mdLink(label: string, url: string | null | undefined): string | null {
+  try {
+    const u = new URL(url ?? "");
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    // A raw ")" in the URL or "]" in the label would end the link early.
+    const href = u.href.replace(/\(/g, "%28").replace(/\)/g, "%29");
+    return `[${label.replace(/\[/g, "(").replace(/\]/g, ")")}](${href})`;
+  } catch {
+    return null;
+  }
+}
+
+/** The bottle's own page when the source has one, else the shop URL. */
+export function productPageUrl(product: AlertProduct): string {
+  return product.pageUrl || product.url;
+}
+
+/** Cart permalink (puts the bottle in the operator's own cart; never buys).
+ *  Shown whenever there is one, even if the store says "not available yet" —
+ *  the operator would rather have a link that may not work than none. Only a
+ *  sold-out alert drops it. */
+function cartLinkOf(alert: Alert): string | null {
+  return alert.type !== "sold_out" && alert.product.cartUrl ? alert.product.cartUrl : null;
+}
+
+const registryLabel = (r: RegistryLinkRef): string => (r.exact ? "📖 Registry" : "📖 Search Registry");
+
+/** The cart + registry links as message text, for embeds and digest lines. */
+export function extraLinks(alert: Alert, registry?: RegistryLinkRef | null): string[] {
+  return [
+    mdLink("🛒 Add to Cart", cartLinkOf(alert)),
+    registry ? mdLink(registryLabel(registry), registry.url) : null,
+  ].filter((l): l is string => l != null);
+}
+
 /** Pure: build the Discord webhook JSON payload for an alert. */
-export function buildDiscordPayload(siteName: string, alert: Alert): string {
+export function buildDiscordPayload(siteName: string, alert: Alert, registry?: RegistryLinkRef | null): string {
   const { type, product } = alert;
   const color = COLORS[type] ?? 0x95a5a6;
   const label = LABELS[type] ?? type;
@@ -97,10 +138,7 @@ export function buildDiscordPayload(siteName: string, alert: Alert): string {
   // homepage); `url` itself stays as stored — behindWall() gates by its host.
   const pageUrl = !siteLevel && product.pageUrl && product.pageUrl !== product.url ? product.pageUrl : null;
   const primaryUrl = pageUrl ?? product.url;
-  // Cart permalink (adds the bottle to the cart in the operator's own browser;
-  // it never buys). Only while the store says it is buyable — a sold-out or
-  // not-yet-live bottle would just land on an error page.
-  const cartUrl = !siteLevel && product.available && product.cartUrl ? product.cartUrl : null;
+  const cartUrl = siteLevel ? null : cartLinkOf(alert);
 
   let embed: Embed;
   if (siteLevel) {
@@ -113,16 +151,26 @@ export function buildDiscordPayload(siteName: string, alert: Alert): string {
       timestamp: new Date().toISOString(),
     };
   } else {
+    // The links are in the text as well as on the buttons: Discord can ignore a
+    // webhook's buttons, and the product link must never depend on them.
+    const links = [mdLink("🔗 View Product", primaryUrl), ...extraLinks(alert, registry)].filter(Boolean).join(" · ");
+    // A digest (many bottles in one alert) carries its list in `note` and has
+    // no price or stock state of its own.
+    const body = product.details ?? product.note;
+    const isDigest = product.available === undefined && product.note != null;
     const priceStr = product.minPrice != null ? `$${product.minPrice.toFixed(2)}` : "Price unknown";
     embed = {
       title: `${label}: ${product.title}`,
       color,
       // Cleaned product description / tasting notes, when the source has them.
-      description: product.details ? `**${siteName}**\n\n${product.details}` : `**${siteName}**`,
-      fields: [
-        { name: "Price", value: priceStr, inline: true },
-        { name: "Status", value: product.available ? "✅ Available" : "❌ Sold Out", inline: true },
-      ],
+      // Links come first so clipping a long description can't cut them off.
+      description: [`**${siteName}**${links ? `\n${links}` : ""}`, body].filter(Boolean).join("\n\n"),
+      fields: isDigest
+        ? []
+        : [
+            { name: "Price", value: priceStr, inline: true },
+            { name: "Status", value: product.available ? "✅ Available" : "❌ Sold Out", inline: true },
+          ],
       url: primaryUrl,
       timestamp: new Date().toISOString(),
     };
@@ -157,6 +205,7 @@ export function buildDiscordPayload(siteName: string, alert: Alert): string {
               components: [
                 { type: 2, style: 5, label: siteLevel ? "View Site" : "View Product", url: primaryUrl },
                 ...(cartUrl ? [{ type: 2, style: 5, label: "🛒 Add to Cart", url: cartUrl }] : []),
+                ...(registry && !siteLevel ? [{ type: 2, style: 5, label: registryLabel(registry), url: registry.url }] : []),
                 // The shared shop page, when the main link went to the product's own page.
                 ...(pageUrl ? [{ type: 2, style: 5, label: "View Shop", url: product.url }] : []),
               ],
@@ -175,6 +224,13 @@ const MAX_RETRIES = 4;
 const TRANSIENT_RETRIES = 2;
 const NO_INLINE_RETRY_RE = /deadline exceeded/i;
 
+/** Discord drops a plain webhook's buttons unless the URL asks for them. */
+function withComponents(webhookUrl: string): string {
+  const u = new URL(webhookUrl);
+  u.searchParams.set("with_components", "true");
+  return u.href;
+}
+
 export class DiscordChannel implements NotificationChannel {
   readonly name = "discord";
   constructor(
@@ -184,24 +240,35 @@ export class DiscordChannel implements NotificationChannel {
   ) {}
 
   async send(siteName: string, alert: Alert): Promise<void> {
-    await this.post(buildDiscordPayload(siteName, alert), 0);
+    const registry = SITE_LEVEL.has(alert.type) ? null : await registryRefForAlert(alert.product);
+    const payload = buildDiscordPayload(siteName, alert, registry);
+    const { components, ...plain } = JSON.parse(payload) as { components?: unknown };
+    if (!components) return this.post(this.webhookUrl, payload, 0);
+    try {
+      await this.post(withComponents(this.webhookUrl), payload, 0);
+    } catch (err) {
+      // Discord refused the message: the buttons are the optional part, so
+      // send it once more without them (the links are in the text too).
+      if (!/returned 400/.test((err as Error).message)) throw err;
+      await this.post(this.webhookUrl, JSON.stringify(plain), 0);
+    }
   }
 
-  private async post(payload: string, attempt: number): Promise<void> {
+  private async post(url: string, payload: string, attempt: number): Promise<void> {
     const transientLeft = attempt < TRANSIENT_RETRIES;
     const backoff = this.retryDelayMs * (attempt === 0 ? 1 : 3);
     let res;
     try {
-      res = await httpPost(this.webhookUrl, payload, { throwOnHttpError: false });
+      res = await httpPost(url, payload, { throwOnHttpError: false });
     } catch (err) {
       if (!transientLeft || NO_INLINE_RETRY_RE.test((err as Error).message)) throw err;
       await sleep(backoff);
-      return this.post(payload, attempt + 1);
+      return this.post(url, payload, attempt + 1);
     }
 
     if (res.status >= 500 && transientLeft) {
       await sleep(backoff);
-      return this.post(payload, attempt + 1);
+      return this.post(url, payload, attempt + 1);
     }
 
     if (res.status === 429 && attempt < MAX_RETRIES) {
@@ -212,7 +279,7 @@ export class DiscordChannel implements NotificationChannel {
         /* use default */
       }
       await sleep(retryAfter * 1000 + 200);
-      return this.post(payload, attempt + 1);
+      return this.post(url, payload, attempt + 1);
     }
 
     if (res.status < 200 || res.status >= 300) {

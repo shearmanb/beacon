@@ -1,10 +1,10 @@
 // "📖 registry" — a Reveries bottle's page on The Reveries Registry when the
-// registry has it, else the registry homepage (lib/registry.ts decides, and
+// registry has it, else a registry search (@beacon/shared registry.ts decides, and
 // never guesses). Server- and client-safe: plain markup, no hooks.
 
 export interface RegistryRef {
   url: string;
-  /** true = this bottle's own registry page; false = the registry homepage. */
+  /** true = this bottle's own registry page; false = a registry search for its name (or the homepage). */
   exact: boolean;
 }
 

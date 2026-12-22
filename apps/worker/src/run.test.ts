@@ -28,7 +28,7 @@ afterAll(async () => {
 });
 
 function shopifyProduct(handle: string, available: boolean) {
-  return { handle, title: handle, variants: [{ price: "50.00", available }], images: [] };
+  return { handle, title: handle, variants: [{ id: 4001, price: "50.00", available }], images: [] };
 }
 
 let store: BeaconStore;
@@ -600,6 +600,9 @@ describe("runOnce", () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]!.alert.product.title).toContain("9 changes");
     expect(sent[0]!.alert.product.note).toContain("drop0");
+    // Each bottle links to its own page, with its cart link beside it.
+    expect(sent[0]!.alert.product.note).toMatch(/\[[^\]]*drop0[^\]]*\]\(http[^)]*\/products\/drop0\)/);
+    expect(sent[0]!.alert.product.note).toMatch(/Add to Cart\]\(http[^)]*\/cart\/\d+:1\)/);
     // Every individual alert is still in history.
     expect((await store.history.recent(50)).filter((h) => h.type === "new_product")).toHaveLength(9);
   });

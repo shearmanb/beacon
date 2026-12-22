@@ -7,7 +7,7 @@ import { isReveries } from "../lib/reveries";
 import { rosterIsLive, walledHosts } from "../lib/live";
 import { countAllProducts, countLiveProducts, loadReveriesStock } from "../lib/stock";
 import { RECENT_EVENT_TYPES, recentBySite } from "../lib/activity";
-import { loadRegistry, registryRef } from "../lib/registry";
+import { loadRegistry, registryRef } from "@beacon/shared";
 import { scheduleOptionsFor } from "../components/CadenceTable";
 
 export const dynamic = "force-dynamic";

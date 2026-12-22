@@ -5,7 +5,7 @@
 
 import { NextResponse } from "next/server";
 import { getStore } from "../../../../lib/store";
-import { loadRegistry, registryStatus } from "../../../../lib/registry";
+import { loadRegistry, registryStatus } from "@beacon/shared";
 
 export const dynamic = "force-dynamic";
 

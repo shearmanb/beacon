@@ -14,6 +14,19 @@ title, one sentence saying what changed and why, then short bullets. One fact
 per bullet; name the file or setting it lives in. Entries below the
 "Older entries" line keep their original single-paragraph form.
 
+## 2026-12-22 — Product, cart and registry links on every Discord alert
+
+Operator asked for a Reveries Registry link and an add-to-cart link on the Discord alerts, "okay if they don't work", with the product link mattering most.
+
+- Links are now in the message text as well as on the buttons, product link first. Discord ignores a plain webhook's buttons unless the URL carries `with_components=true`, which Beacon never sent, so the 2026-11-27 cart button may never have been visible.
+- `DiscordChannel` now sends that parameter. If Discord answers 400 the alert is resent without buttons, so buttons can never cost an alert.
+- Registry link: `apps/web/lib/registry.ts` moved to `packages/shared/src/registry.ts` so the dashboard and the alerts share one matcher. No match links to a registry search for the bottle's quoted name instead of the homepage. An alert waits at most 2 s for the first catalog load.
+- The registry's `data.js` has stopped carrying new releases (187 there, 294 release pages in `sitemap.xml`), so a quoted name equal to exactly one sitemap page now links to `/releases/<slug>`. The dashboard's registry links gain the same matches. The name now outranks the barrel number (the registry files Orchard Spice's #27729 under Degausser), and names in single quotes (Unicorn titles) are read.
+- Cart link: shown on every product alert except `sold_out`, even when the store says the bottle is not buyable yet (was: buyable only).
+- Digest (more than 6 alerts from one store at once): each bottle now links to its own page, with cart and registry links when they all fit. An all-new digest used to drop the bottle list and show "Price unknown / Sold Out"; it now shows the list.
+- No new dependencies.
+- Not verified: how it looks in Discord. The webhook is not reachable from a cloud session.
+
 ## 2026-12-11 — The drift guard hid a new bottle (Bourbon Concierge)
 
 A new Reveries bundle on Bourbon Concierge produced a "Store Changed — yield dropped to 1 (normally ~8)" page and no product alert: the structure-drift guard read the first bottle of a new wave as a broken parser and threw the whole check away, the new bottle included.

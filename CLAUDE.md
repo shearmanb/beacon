@@ -69,7 +69,7 @@ Beacon v2 is a TypeScript monorepo under `apps/` + `packages/`, deployed as a **
 - **Analytics + off-box backup** (needs `GH_TOKEN` + `GH_REPO`): daily `[skip ci]` commits of `analytics/alert_history.jsonl` and `analytics/backup/beacon-restore.json`. The history file is over 1 MB — read it raw (`git show origin/main:analytics/alert_history.jsonl`); an empty contents-API read is not "no file". Mine `lagSec` there before changing cadence.
 - **Unicorn Auctions** (`apps/worker/src/unicorn.ts`, `packages/core/src/unicorn.ts`, page `/unicorn`): an isolated daily side job; all state in the `unicorn_config` / `unicorn_scan_state` meta blobs.
 - **vABC limited list** (`apps/worker/src/vabc.ts`, `packages/core/src/vabc.ts`, page `/vabc`): isolated daily diff of the vABC limited-availability page → one Discord embed of additions/removals. A blocked or unrecognized read is a failure, never a diff; state in the `vabc_state` meta blob.
-- **Reveries Registry links** (`apps/web/lib/registry.ts`): exact match or the registry homepage — never a guess.
+- **Reveries Registry links** (`packages/shared/src/registry.ts`, dashboard + Discord): exact match, else a registry search — never a guess.
 - **Dashboard stock display**: gated by `apps/web/lib/live.ts` + `apps/web/lib/stock.ts` (standing rule 1).
 - **Sites tile** (`apps/web/components/SiteTile.tsx`, `SiteControls.tsx`, `lib/tile-status.ts`, `lib/activity.ts`): one design, no density modes. Keep edits in the ⚙ panel and the face read-only.
 - **Themes** (`apps/web/lib/themes.ts`, `globals.css`): CSS variables only; never a literal colour in a component rule. Palettes must stay matched with drop-tracker — **add or change a theme in both repos**.

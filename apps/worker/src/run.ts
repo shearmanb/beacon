@@ -14,8 +14,8 @@
 
 import { buildAdapterDeps, diagnoseSite, getAdapter, siteDefinitionSchema, sourceUrl, type AdapterDeps, type SiteDefinition } from "@beacon/core";
 import { expireIdentity } from "@beacon/fetch";
-import { failureKind, sleep, jitter, shouldCheck, getEffectiveInterval, getEtDay, getEtHour, imminentDurationMin, DEFAULT_IMMINENT_DURATION_MIN, type Alert, type Schedules } from "@beacon/shared";
-import type { NotificationChannel } from "@beacon/notify";
+import { failureKind, sleep, jitter, shouldCheck, getEffectiveInterval, getEtDay, getEtHour, imminentDurationMin, DEFAULT_IMMINENT_DURATION_MIN, registryRefForAlert, type Alert, type Schedules } from "@beacon/shared";
+import { extraLinks, mdLink, productPageUrl, type NotificationChannel } from "@beacon/notify";
 import type { BeaconStore, SiteRow } from "@beacon/db";
 import { applyCommands } from "./commands.js";
 import { maybeAutoImminent } from "./auto-imminent.js";
@@ -95,6 +95,10 @@ const DEDUPE_META_KEY = "recent_alert_keys";
 // single digest embed instead of N. History keeps every row either way.
 const SITE_DIGEST_THRESHOLD = 6;
 const DIGEST_MAX_LINES = 25;
+// Discord cuts an embed's text at 4096 characters. Links stop short of that so
+// one is never cut in half; bottles past it are still listed by name.
+const DIGEST_LINK_CHARS = 3_200;
+const DIGEST_MAX_CHARS = 3_700;
 const PRODUCT_ALERT_TYPES = new Set(["new_product", "restock", "sold_out"]);
 
 // Site IDs we've already alerted about a config/adapter problem this process, so
@@ -921,7 +925,7 @@ async function dispatchPass(
     let digested = new Set<Alert>();
     if (channel && !shadow && productEvents.length > SITE_DIGEST_THRESHOLD) {
       log(`  → ${productEvents.length} product alerts from ${def.name} — sending one digest`);
-      const digest = buildSiteDigest(def, productEvents);
+      const digest = await buildSiteDigest(def, productEvents);
       try {
         await channel.send(alertName(def), digest);
         for (const ev of productEvents) {
@@ -1086,11 +1090,29 @@ async function saveDedupeKeys(store: BeaconStore, keys: Record<string, string>):
 }
 
 /** One embed standing in for a batch of this site's product alerts (3c). */
-function buildSiteDigest(def: SiteDefinition, events: Alert[]): Alert {
+async function buildSiteDigest(def: SiteDefinition, events: Alert[]): Promise<Alert> {
   const label = (t: string): string => (t === "new_product" ? "NEW" : t === "restock" ? "BACK" : "GONE");
-  const lines = events
-    .slice(0, DIGEST_MAX_LINES)
-    .map((e) => `• [${label(e.type)}] ${e.product.title}${e.product.minPrice != null ? ` — $${e.product.minPrice}` : ""}`);
+  const rows = await Promise.all(
+    events.slice(0, DIGEST_MAX_LINES).map(async (e) => {
+      const tail = e.product.minPrice != null ? ` — $${e.product.minPrice}` : "";
+      const plain = `• [${label(e.type)}] ${e.product.title}${tail}`;
+      const link = mdLink(e.product.title, productPageUrl(e.product));
+      const linked = link ? `• [${label(e.type)}] ${link}${tail}` : plain;
+      const extras = extraLinks(e, await registryRefForAlert(e.product));
+      return { plain, linked, full: [linked, ...extras].join(" · ") };
+    }),
+  );
+  // Every bottle's product link comes before anyone's cart / registry links.
+  const allFit = rows.reduce((n, r) => n + r.full.length + 1, 0) <= DIGEST_LINK_CHARS;
+  const lines: string[] = [];
+  let used = 0;
+  for (const r of rows) {
+    const rich = allFit ? r.full : r.linked;
+    const line = used + rich.length <= DIGEST_LINK_CHARS ? rich : r.plain;
+    if (used + line.length > DIGEST_MAX_CHARS) break;
+    lines.push(line);
+    used += line.length + 1;
+  }
   const extra = events.length - lines.length;
   const kinds = [...new Set(events.map((e) => e.type))];
   return {
