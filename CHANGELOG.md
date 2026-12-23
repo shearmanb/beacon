@@ -14,6 +14,17 @@ title, one sentence saying what changed and why, then short bullets. One fact
 per bullet; name the file or setting it lives in. Entries below the
 "Older entries" line keep their original single-paragraph form.
 
+## 2026-12-23 — Registry links search for the bottle's name
+
+Operator: the registry link opened the site, not the bottle; asked for a basic keyword search on the name.
+
+- Cause: only names in quotes were read, so "#28114 The Prow 114.70 Proof" fell back to the homepage.
+- `bottleKeyword` (`packages/shared/src/registry.ts`) works the name out: the quoted name, else what is left after the brand, age, proof, barrel number and stock words are removed. The registry's search needs every word to match, so only the name is sent.
+- Numbered releases keep their number: `Raven V`, `The Deep Tide 2`, `Dread Batch 1`, `Murder of Crows MOC17`.
+- The worked-out name also counts for an exact page. A bundle only ever gets a search, unless it quotes a name.
+- Measured on 112 past shop titles: exact pages 58 → 89, searches 33 → 23, homepage 21 → 0. Of the 17 distinct searches, 14 return something on the live site; the other 3 (TRC2, Lucky 7, Average Joe's Ten Years Gone) return nothing.
+- The dashboard's registry links use the same code.
+
 ## 2026-12-22 (2) — Bottles on t8ke.com link to t8ke.com
 
 Operator: bottles drop on SharedPour and t8ke.com together, but only SharedPour links arrive; wants the t8ke.com link.

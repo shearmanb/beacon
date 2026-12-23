@@ -19,7 +19,8 @@
 //
 // Matching refuses to guess, the same rule Drop Tracker's bottle matcher
 // follows (a confident wrong link is worse than the homepage):
-//   1. a quoted name in the title ("Glaze", “Wake of the Ship”) equal to
+//   1. the bottle's name (quoted in the title, or what is left once the brand,
+//      age, proof and barrel number are removed: `bottleKeyword`) equal to
 //      exactly one record's name, or to exactly one sitemap release page — and
 //      never to a GROUP name ("Cask in Point", "EndAlz" are store groups that
 //      span several barrels);
@@ -116,9 +117,64 @@ function quotedNames(title: string): string[] {
   ];
 }
 
-/** The registry id whose name a title quotes, or null when it can't be told without guessing. */
+/** Parts of a store title that describe the bottle rather than name it. */
+const NOT_THE_NAME: RegExp[] = [
+  /\*[^*]*\*/g, // *NO HOLDS OR COMBINES*
+  /\([^)]*\)|\[[^\]]*\]/g,
+  /#\s*[a-z]{0,4}\d+[a-z0-9-]*/gi, // barrel number
+  /\b\d+(?:\.\d+)?\s*°?\s*(?:proof|pf|prf|abv|%)(?!\w)(?:\s*abv)?/gi,
+  /\b\d+\s*-?\s*(?:years?|yrs?|months?|mo)\b/gi,
+  /\bfinished in\b.*$/i,
+  /\b(?:the\s+)?reveries\b/gi,
+  /\bt8ke\b/gi,
+  /\b(?:reserve cask|single (?:barrel|cask)|(?:barrel|cask) (?:strength|proof)|(?:private )?(?:barrel )?select(?:ion)?|rare release|limited edition|festival exclusive|release|bundle|exclusive)\b/gi,
+  /\b(?:kentucky|indiana|tennessee|straight|bespoke|blends?|bourbon|rye|whiske?y)\b/gi,
+];
+
+/** A release whose number is part of its name in the registry: `Raven V`,
+ *  `The Deep Tide 2`, `Dread Batch 1`, `Murder of Crows MOC17`. */
+function numberedName(title: string): string | null {
+  const raven = title.match(/\braven\b["”']?\s+(?:rare release\s+)?(?:batch\s+)?([ivx]+)\b/i);
+  if (raven) return `Raven ${raven[1]!.toUpperCase()}`;
+  const tide = title.match(/\bthe deep\b.*\btide\s*#?\s*(\d+)/i);
+  if (tide) return `The Deep Tide ${tide[1]}`;
+  const dread = title.match(/\bdread\b.*\bbatch\s*#?\s*(\d+)/i);
+  if (dread) return `Dread Batch ${dread[1]}`;
+  const crows = title.match(/\bmurder of crows\b\s*#\s*(\d{1,2})\b/i);
+  return crows ? `Murder of Crows MOC${crows[1]!.padStart(2, "0")}` : null;
+}
+
+/** The bottle's name as search words, or "" when the title carries none. The
+ *  registry's search needs EVERY word to match, so this is the name and no more. */
+export function bottleKeyword(title: string): string {
+  const quoted = quotedNames(title)[0];
+  const numbered = numberedName(title);
+  if (numbered && !(quoted && numbered.startsWith("Murder"))) return numbered;
+  // "Cask In Point: Evi-dense" is group: name, and the name finds it.
+  if (quoted) return quoted.split(/:\s+/).pop()!.trim();
+  let t = title.replace(/&amp;/g, "&").replace(/[’‘]/g, "'").replace(/["“”]/g, "");
+  for (const re of NOT_THE_NAME) t = t.replace(re, " | ");
+  const part = t
+    .split(/\s*(?:\||:|–|—|\s-\s)\s*/)
+    .map((x) => x.replace(/^[\s,.&-]+|[\s,.&-]+$/g, ""))
+    .find((x) => /[a-z]{2}/i.test(x) && !/^(?:the|an|and|with|by|x)$/i.test(x));
+  return (part ?? "").split(/\s+/).slice(0, 5).join(" ");
+}
+
+/** Names worth an exact page. A numbered release only ever counts under its
+ *  number, and a bundle (several bottles) only under a name it quotes. */
+function candidateNames(title: string): string[] {
+  const bundle = /\bbundle\b/i.test(title);
+  const numbered = numberedName(title);
+  if (numbered && !numbered.startsWith("Murder")) return bundle ? [] : [numbered];
+  const names = quotedNames(title);
+  if (bundle) return names;
+  return [...(numbered ? [numbered] : []), ...names, bottleKeyword(title)];
+}
+
+/** The registry id whose name a title carries, or null when it can't be told without guessing. */
 export function matchName(title: string, idx: RegistryIndex): number | null {
-  for (const q of quotedNames(title)) {
+  for (const q of candidateNames(title)) {
     const n = normName(q);
     if (!n || idx.groups.has(n)) continue;
     const ids = idx.byName.get(n);
@@ -136,11 +192,11 @@ export function matchSeries(title: string, idx: RegistryIndex): number | null {
   return null;
 }
 
-/** The release page whose slug is exactly a quoted name in the title. Refused
+/** The release page whose slug is exactly the title's bottle name. Refused
  *  for a group name, or when numbered siblings exist (`behemoth`,
  *  `behemoth-801`): the name alone can't say which barrel. */
 export function matchSlug(title: string, idx: RegistryIndex): string | null {
-  for (const q of quotedNames(title)) {
+  for (const q of candidateNames(title)) {
     const n = normName(q);
     const slug = n.replace(/ /g, "-");
     if (!n || idx.groups.has(n) || !idx.slugs.has(slug)) continue;
@@ -222,9 +278,10 @@ export function _resetRegistryCache(): void {
   Object.assign(cache, { index: null, fetchedAt: null, lastTryAt: null, lastError: null, inflight: null });
 }
 
-/** Where to look a bottle up when no page matched: a search for its quoted name. */
+/** Where to look a bottle up when no page matched: a search for its name, else
+ *  its barrel number, else (a title with neither) the homepage. */
 export function registrySearchUrl(title: string): string {
-  const name = quotedNames(title)[0];
+  const name = bottleKeyword(title) || title.match(/#\s*(\d{3,6})\b/)?.[1];
   return name ? `${REGISTRY_HOME}releases?q=${encodeURIComponent(name)}` : REGISTRY_HOME;
 }
 

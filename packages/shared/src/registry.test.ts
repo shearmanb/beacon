@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   REGISTRY_HOME,
   _resetRegistryCache,
+  bottleKeyword,
   buildIndex,
   loadRegistry,
   matchName,
@@ -58,10 +59,11 @@ describe("matchName / matchSeries", () => {
     expect(matchName('THE REVERIES 8 Year "EndAlz" Selection', idx)).toBeNull();
   });
 
-  it("refuses a name two releases share, a partial name, and an unquoted mention", () => {
+  it("refuses a name two releases share; reads a Raven batch and an unquoted name", () => {
     expect(matchName('THE REVERIES "A Show of Hands"', idx)).toBeNull();
-    expect(matchName('THE REVERIES "RAVEN" Batch III', idx)).toBeNull();
-    expect(matchName("THE REVERIES Wanton Weasel 10 Year", idx)).toBeNull();
+    expect(matchName('THE REVERIES "RAVEN" Batch III', idx)).toBe(21);
+    expect(matchName('THE REVERIES "RAVEN" Batch IV', idx)).toBeNull();
+    expect(matchName("THE REVERIES Wanton Weasel 10 Year", idx)).toBe(172);
   });
 
   it("a bottle the registry doesn't have yet is null (links to the homepage)", () => {
@@ -86,6 +88,22 @@ describe("loadRegistry (cache + self-healing)", () => {
     expect(await loadRegistry(fail)).toBeNull();
     expect(registryStatus().lastError).toBe("HTTP 503");
   });
+});
+
+describe("bottleKeyword", () => {
+  it.each([
+    ["THE REVERIES Single Barrel 10YR: #28114 The Prow 114.70 Proof T8KE Reserve Cask", "The Prow"],
+    ["The Reveries 10YR: #28115 Moreau's Verdict 113.60 Proof", "Moreau's Verdict"],
+    ["THE REVERIES: Behemoth 14 Year single barrel Kentucky Straight Bourbon (#25711)", "Behemoth"],
+    ["The Reveries: 8 Year Single Barrel: The Fountain Inn", "The Fountain Inn"],
+    ["THE REVERIES 9 Year Single Barrel 2TEN90 Single Barrel Selection", "2TEN90"],
+    ['THE REVERIES 8 Year "Cask In Point: Evi-dense" Exclusive Selection', "Evi-dense"],
+    ['THE REVERIES "RAVEN" Rare Release Batch V Barrel Strength Bourbon (2026 Release)', "Raven V"],
+    ["THE REVERIES: THE DEEP Kentucky Straight Bourbon Finished In French Oak Casks (Tide 2) 115.90 Proof", "The Deep Tide 2"],
+    ["The Reveries: Murder of Crows #17 - 125.00° pf - T8KE #3", "Murder of Crows MOC17"],
+    ["THE REVERIES DREAD (Batch 1) Release Bundle", "Dread Batch 1"],
+    ["The Reveries 8 Year Single Barrel Bourbon 120 Proof", ""],
+  ])("%s", (title, want) => expect(bottleKeyword(title)).toBe(want));
 });
 
 describe("registry links on alerts", () => {
