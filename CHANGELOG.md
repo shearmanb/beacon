@@ -14,6 +14,15 @@ title, one sentence saying what changed and why, then short bullets. One fact
 per bullet; name the file or setting it lives in. Entries below the
 "Older entries" line keep their original single-paragraph form.
 
+## 2026-12-25 — Sold-out alerts on for SharedPour Channel and T8KE Releases
+
+Operator asked why "Blot Out The Light" was never flagged as sold out, and to turn the alerts on.
+
+- Cause: both checkers saw the bottle in stock on 2026-12-24, but had `onSoldOut` off. The Watchlist, which has it on, never recorded the bottle.
+- One-shot `sold_out_alerts_20261225` (`apps/server/src/config-fixes.ts`) sets `onSoldOut` on both, once; a later change on the site sticks.
+- SharedPour Channel watches the whole store, so any bottle selling out there now pings. Cross-site dedupe keeps it to one ping per bottle.
+- Not covered: a bottle removed from the store before a check sees it sold out still raises nothing.
+
 ## 2026-12-23 — Registry links search for the bottle's name
 
 Operator: the registry link opened the site, not the bottle; asked for a basic keyword search on the name.

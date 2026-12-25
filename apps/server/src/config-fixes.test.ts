@@ -235,4 +235,27 @@ describe("config fixes (boot-time config corrections)", () => {
     expect((await def("t8ke_releases"))!.enabled).toBe(false);
     expect(JSON.parse((await store.meta.get("auto_imminent"))!).enabled).toBe(false);
   });
+
+  it("turns sold-out alerts on once for the two Storefront checkers, changing nothing else", async () => {
+    const ids = ["sharedpour_channel", "t8ke_releases"];
+    for (const id of ids) {
+      await store.sites.upsert({
+        id,
+        name: id,
+        enabled: false,
+        source: { kind: "shopify_rest", baseUrl: "https://example.com" },
+        alerts: { onNew: true, onRestock: false, onSoldOut: false },
+      } as never);
+    }
+    await applyConfigFixes(store, log);
+    for (const id of ids) {
+      const def = (await store.sites.get(id))!.definition;
+      expect(def.enabled).toBe(false);
+      expect(def.alerts).toMatchObject({ onNew: true, onRestock: false, onSoldOut: true });
+      await store.sites.upsert({ ...def, alerts: { ...def.alerts, onSoldOut: false } });
+    }
+    // Switched back off later: a redeploy must not undo it.
+    await applyConfigFixes(store, log);
+    for (const id of ids) expect((await store.sites.get(id))!.definition.alerts.onSoldOut).toBe(false);
+  });
 });

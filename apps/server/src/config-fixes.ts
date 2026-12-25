@@ -459,6 +459,21 @@ export const ONE_SHOTS: ConfigFix[] = [
       }
     },
   },
+  {
+    id: "sold_out_alerts_20261225",
+    description: "sold-out alerts on for SharedPour Channel and T8KE Releases",
+    // Operator ask 2026-12-25. "Blot Out The Light" (2026-12-24) was seen in
+    // stock only by these two, both with onSoldOut off, so its sell-out was
+    // never recorded or sent. Cross-site dedupe keeps it to one ping per bottle.
+    async run(store, log) {
+      for (const id of ["sharedpour_channel", "t8ke_releases"]) {
+        const row = await store.sites.get(id);
+        if (!row || row.definition.alerts.onSoldOut) continue;
+        await store.sites.upsert({ ...row.definition, alerts: { ...row.definition.alerts, onSoldOut: true } });
+        log(`Amended ${id}: sold-out alerts on.`);
+      }
+    },
+  },
 ];
 
 /** Apply corrections (every boot) then pending one-shots (once ever). */
